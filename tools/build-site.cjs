@@ -71,7 +71,7 @@ ${body}
 </main>
 <footer class="foot">
   ${seam(7, 160)}
-  <p><a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/connect/">Connect</a></p>
+  <p><a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/connect/">Connect</a> · <a href="/wide-margin/privacy/">Wide Margin privacy</a></p>
   <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
   <p class="small">© ${YEAR} Fire &amp; Seed · Made by hand by ${MAKER}</p>
 </footer>
@@ -296,6 +296,48 @@ pages['/connect/'] = page({
   <p class="note"><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </section>
 `,
+});
+
+// ---------------------------------------------------------------- Wide Margin privacy policy
+// The words live in content/wide-margin-privacy.md (headings, short lines and tables only).
+// The same text is kept in the apps repo at plans/privacy-page.md; change both together.
+function privacyBody(md) {
+  const inline = t => esc(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>')
+    .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>');
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const lines = md.split(/\r?\n/);
+  let out = '', i = 0, open = false, n = 0;
+  const close = () => { if (open) { out += '</section>\n'; open = false; } };
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^# /.test(l)) { out += `<header class="policy-head"><h1>${inline(l.slice(2))}</h1>`; i++;
+      while (i < lines.length && !/^## /.test(lines[i])) { if (lines[i].trim()) out += `<p class="note">${inline(lines[i])}</p>`; i++; }
+      out += '</header>\n'; continue; }
+    if (/^## /.test(l)) { close(); const h = l.slice(3); n++;
+      out += `<section class="band policy" id="${h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}">\n${seam(37 + n * 6)}\n<h2>${inline(h)}</h2>\n`; open = true; i++; continue; }
+    if (/^\|/.test(l)) {
+      const head = cells(l); i += 2; const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) { rows.push(cells(lines[i])); i++; }
+      if (head.every(c => !c)) {
+        out += `<table class="facts"><tbody>${rows.map(r => `<tr><th scope="row">${inline(r[0])}</th><td>${inline(r[1] || '')}</td></tr>`).join('')}</tbody></table>\n`;
+      } else {
+        out += `<table class="grid"><thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r =>
+          `<tr>${r.map((c, k) => k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td data-label="${esc(head[k])}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>\n`;
+      }
+      continue; }
+    if (l.trim()) out += `<p class="note">${inline(l)}</p>\n`;
+    i++;
+  }
+  close();
+  return out;
+}
+
+pages['/wide-margin/privacy/'] = page({
+  url: '/wide-margin/privacy/',
+  title: 'Wide Margin Privacy Policy | Fire & Seed',
+  description: 'What the Wide Margin app uses, when, why, and what leaves your phone.',
+  schema: [crumbs(['Home', '/'], ['Wide Margin Privacy Policy', '/wide-margin/privacy/'])],
+  body: `<article class="policy-page">\n${privacyBody(fs.readFileSync(path.join(ROOT, 'content', 'wide-margin-privacy.md'), 'utf8'))}</article>\n`,
 });
 
 const notFound = page({
