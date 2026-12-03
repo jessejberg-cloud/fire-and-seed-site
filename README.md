@@ -15,6 +15,7 @@ tools/build-site.cjs    every page, the FAQ, schema, sitemap, robots.txt, llms.t
 tools/mark.cjs          the flame-and-cone mark and slab words, drawn as SVG (same mark as the beanie patch)
 site-src/styles.css     the look: warm greige, silver seam lines, Fraunces + Atkinson Hyperlegible, Alfa Slab One for the mark only
 site-src/assets/        photos, fonts (self-hosted), share image
+content/               the Wide Margin privacy policy's words (built into /wide-margin/privacy/)
 DECISIONS.md            facts, rules and the running log
 SEO-NOTES.md            who buys pointers, what they search for, and how the site answers it
 ```

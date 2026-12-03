@@ -98,6 +98,17 @@ summary::after { content: '+'; position: absolute; right: 6px; top: 8px; font: 4
 details[open] summary::after { content: '\2212'; }
 details p { padding: 0 0 12px; }
 
+/* the Wide Margin privacy policy: short tables, easy to scan */
+.policy-head { padding: 36px 0 6px; }
+.band.policy { padding: 26px 0; }
+.band.policy h2 { font-size: clamp(22px, 3vw, 26px); }
+.policy-page table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); margin: 0 0 12px; }
+.policy-page th, .policy-page td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.policy-page th { font-weight: 700; }
+.policy-page thead th { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); font-weight: 400; }
+.policy-page .facts th { width: 34%; }
+.policy-page .grid th[scope="row"] { width: 22%; }
+
 /* footer */
 .foot { max-width: var(--wide); margin: 40px auto 0; padding: 34px 24px 48px; text-align: center; color: var(--muted); font-size: 16px; }
 .foot .seam { margin: 0 auto 22px; }
@@ -122,4 +133,12 @@ details p { padding: 0 0 12px; }
   .maker-row { grid-template-columns: 1fr; }
   .maker-row img { width: 200px; }
   .hero { min-height: 52vh; }
+  /* each row of a wide table becomes its own short block, with the column name before each line */
+  .policy-page .grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .policy-page .grid, .policy-page .grid tbody, .policy-page .grid tr, .policy-page .grid th, .policy-page .grid td { display: block; width: auto; }
+  .policy-page .grid th[scope="row"] { width: auto; }
+  .policy-page .grid tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .policy-page .grid th, .policy-page .grid td { border: 0; padding: 2px 0; }
+  .policy-page .grid td::before { content: attr(data-label) ': '; color: var(--sage); }
+  .policy-page .facts th { width: 40%; }
 }
