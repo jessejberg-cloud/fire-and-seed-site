@@ -137,14 +137,47 @@ const FAQ = [
 // ---------------------------------------------------------------- shelves (design brief, Dec 4 2026)
 // One scrolling page, one band per shelf, modelled on the Wide Margin notebook shelf and printed in block-print ink.
 // Shelf names are placeholders (Jesse). Order: software first (business plan, December 2026 update).
-// Each item is a book spine standing on a carved plank; a spine opens the item's own page.
+// Each item stands on a carved plank as itself; the object and its shelf tag open the item's own page.
 const SHELVES = [
   { id: 'apps', name: 'Apps', note: '[One line about this shelf. Jesse writes.]',
-    items: [{ title: 'Wide Margin', foot: `$${WM_PRICE}`, href: '/wide-margin/', ink: 'sage', h: 290, w: 76 }] },
+    items: [{ title: 'Wide Margin', foot: `$${WM_PRICE}`, href: '/wide-margin/', kind: 'phone', ink: 'sage' }] },
   { id: 'handmade', name: 'Handmade', note: '[One line about this shelf. Jesse writes.]',
-    items: [{ title: 'Brainspotting pointers', foot: `From $${Math.min(...KITS.map(k => k.price))}`, href: '/brainspotting-pointers/', ink: 'brown', h: 370, w: 84, tilt: -3 }] },
+    items: [{ title: 'Brainspotting pointers', foot: `From $${Math.min(...KITS.map(k => k.price))}`, href: '/brainspotting-pointers/', kind: 'pointer', ink: 'brown' }] },
   { id: 'prints', name: 'Prints', note: '[Posters and card decks come later. Jesse writes this line.]', items: [] },
 ];
+// Each thing on a shelf is drawn as itself (Jesse, Dec 4 2026: "Other things go on shelves besides books"), cut as a
+// block print: a few hand-placed shapes in ink, then the ink filter wobbles the edges and knocks paper grain out.
+// Fills come from shelves.css (.o-body, .o-deep, .o-paper, .o-line, .o-red), so each shelf's ink is a token.
+const P = pts => `M${pts.map(p => p.join(',')).join('L')}Z`;
+const OBJECTS = {
+  // Wide Margin: a phone standing on a small ledge, its screen a ruled page with a wide red margin line
+  phone: { w: 130, h: 262, svg: () => {
+    const lines = [52, 72, 92, 112, 132, 152, 172, 192].map((y, k) => {
+      const end = [104, 98, 104, 90, 103, 100, 84, 102][k];
+      return `<path class="o-line" d="${P([[48, y], [end, y - 1], [end, y + 2], [48, y + 3]])}"/>`;
+    }).join('');
+    return `<path class="o-deep" d="${P([[18, 262], [114, 262], [106, 244], [26, 246]])}"/>
+<path class="o-body" d="${P([[14, 9], [62, 5], [116, 4], [119, 128], [121, 244], [64, 246], [10, 247], [12, 126]])}"/>
+<path class="o-paper" d="${P([[24, 28], [108, 25], [110, 124], [111, 224], [22, 227], [23, 126]])}"/>
+<path class="o-red" d="${P([[39, 27], [43, 27], [44, 226], [40, 226]])}"/>
+${lines}
+<path class="o-paper" d="${P([[50, 13], [82, 12], [82, 16], [50, 17]])}"/>`;
+  } },
+  // a Brainspotting pointer standing in a wooden block: turned handle, telescoping rod, a glass tip
+  pointer: { w: 120, h: 380, svg: () => `<path class="o-body" d="${P([[16, 380], [106, 380], [100, 334], [22, 337]])}"/>
+<path class="o-paper" d="${P([[26, 352], [96, 350], [96, 353], [26, 355]])}"/>
+<path class="o-body" d="${P([[52, 336], [53, 300], [55, 262], [57, 246], [65, 246], [67, 262], [69, 300], [70, 336]])}"/>
+<path class="o-deep" d="${P([[53, 288], [69, 288], [69, 294], [53, 294]])}"/>
+<path class="o-deep" d="${P([[55, 248], [67, 248], [66.5, 170], [55.5, 170]])}"/>
+<path class="o-deep" d="${P([[53.5, 173], [68.5, 173], [68.5, 165], [53.5, 165]])}"/>
+<path class="o-deep" d="${P([[56.5, 168], [65.5, 168], [65, 96], [57, 96]])}"/>
+<path class="o-deep" d="${P([[55, 99], [67, 99], [67, 92], [55, 92]])}"/>
+<path class="o-deep" d="${P([[57.8, 95], [64.2, 95], [64, 60], [58, 60]])}"/>
+<circle class="o-red" cx="61" cy="48" r="16"/>
+<circle class="o-paper" cx="55" cy="42" r="4"/>` },
+};
+const objectSvg = (it, scale = 1) => { const o = OBJECTS[it.kind];
+  return `<svg viewBox="0 0 ${o.w} ${o.h}" width="${Math.round(o.w * scale)}" height="${Math.round(o.h * scale)}" aria-hidden="true" focusable="false"><g filter="url(#ink-spine)">${o.svg()}</g></svg>`; };
 // The ink: the same recipe as the mark (tools/mark.cjs): wobbled edges, then paper grain knocked out of the ink.
 const INK_DEFS = `<svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <filter id="ink-spine" x="-6%" y="-3%" width="112%" height="106%" color-interpolation-filters="sRGB">
@@ -160,24 +193,22 @@ const INK_DEFS = `<svg class="ink-defs" width="0" height="0" aria-hidden="true" 
 <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.4 0 0 0 2.9" result="m"/>
 <feComposite in="rough" in2="m" operator="in"/></filter>
 </defs></svg>`;
-const spine = (it, i) => `<a class="spine ink-${it.ink}" href="${it.href}" style="--h:${it.h}px;--w:${it.w}px;--tilt:${it.tilt || 0}deg;--i:${i}">
-  <span class="spine-ink" aria-hidden="true"></span>
-  <span class="spine-title">${esc(it.title)}</span>
-  <span class="spine-foot">${esc(it.foot)}</span>
-</a>`;
+const item = (it, i) => `<a class="item ink-${it.ink}" href="${it.href}" tabindex="-1" aria-hidden="true" style="--w:${OBJECTS[it.kind].w}px;--i:${i}">${objectSvg(it)}</a>`;
+const tag = it => `<span class="tag" style="--w:${OBJECTS[it.kind].w}px"><a href="${it.href}">${esc(it.title)}</a><span class="tag-foot">${esc(it.foot)}</span></span>`;
 const plank = '<span class="plank" aria-hidden="true"><span class="plank-ink"></span></span>';
 const shelfBand = (s, n) => `
 <section class="shelf-band band-${s.id}" id="${s.id}" aria-labelledby="${s.id}-name">
   <div class="shelf-inner">
     <h2 id="${s.id}-name">${esc(s.name)}</h2>
-    <div class="shelf-row">${s.items.map(spine).join('\n')}</div>
+    <div class="shelf-row">${s.items.map(item).join('\n')}</div>
     ${plank}
+    <p class="shelf-tags">${s.items.map(tag).join('')}</p>
     <p class="shelf-note">${esc(s.note)}</p>
   </div>
 </section>`;
 // the home page's preview: each shelf small, side by side, one link each
 const shelfMini = s => `<a class="mini band-${s.id}" href="/shelves/#${s.id}">
-  <span class="mini-row" aria-hidden="true">${s.items.map(it => `<span class="mini-spine ink-${it.ink}" style="--h:${Math.round(it.h * 0.36)}px;--w:${Math.round(it.w * 0.4)}px;--tilt:${it.tilt || 0}deg"><span class="spine-ink"></span></span>`).join('')}</span>
+  <span class="mini-row" aria-hidden="true">${s.items.map(it => `<span class="mini-item ink-${it.ink}">${objectSvg(it, 0.4)}</span>`).join('')}</span>
   ${plank}
   <span class="mini-name">${esc(s.name)}</span>
   <span class="mini-items">${s.items.length ? esc(s.items.map(i => i.title).join(', ')) : 'Coming later'}</span>

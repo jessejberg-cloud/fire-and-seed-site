@@ -1,5 +1,5 @@
 /* Fire & Seed shelves (design brief, Dec 4 2026) and the Wide Margin pages.
-   One band per shelf, modelled on the Wide Margin notebook shelf, printed in block-print ink: the spines and the plank
+   One band per shelf, modelled on the Wide Margin notebook shelf, printed in block-print ink: each thing drawn as itself, and the plank
    get wobbled edges and paper grain from the SVG filters in tools/build-site.cjs (INK_DEFS), the same recipe as the mark.
    Kept apart from styles.css on purpose; like it, only tokens below the :root block. */
 :root {
@@ -13,9 +13,7 @@
   --ink-brown: #5b3b24; --ink-brown-deep: #3c2616;
   --ink-red: #8f2a1d; --ink-red-deep: #66190f;
   --on-ink: #f1ebe1;
-  --text-spine: 1.125rem;
-  --text-spine-mini: 0.75rem;
-  --plank-h: 20px;
+    --plank-h: 20px;
   --shelf-row-h: 380px;
   /* slow and calm: a band fades in, then its books settle onto the plank */
   --motion-fade: 1.6s;
@@ -40,21 +38,22 @@ body:has(.shelves) { overflow-x: clip; }
 .shelf-row { display: flex; align-items: flex-end; gap: var(--space-3); min-height: var(--shelf-row-h); padding: 0 var(--space-5); }
 .shelf-note { color: var(--muted); font-size: var(--text-small); margin: var(--space-5) 0 0; }
 
-/* a book spine: ink body, a deeper band at the foot, two carved lines at the head (as on the app's notebooks) */
-.spine { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  width: var(--w); height: var(--h); color: var(--on-ink); text-decoration: none;
-  transform: rotate(var(--tilt)); transform-origin: bottom left;
-  transition: transform var(--motion-lift) ease; }
-.spine-ink { position: absolute; inset: 0; filter: url(#ink-spine);
-  background: linear-gradient(to bottom, var(--ink) 0 7%, var(--on-ink) 7% 8%, var(--ink) 8% 10%, var(--on-ink) 10% 11%, var(--ink) 11% 82%, var(--ink-deep) 82%); }
+/* a thing on the shelf, drawn as itself; its tag sits under the plank */
+.item { display: block; width: var(--w); transform-origin: bottom center; transition: transform var(--motion-lift) ease; }
+.item svg { display: block; width: 100%; height: auto; overflow: visible; }
+.shelf-row a.item:hover { transform: translateY(calc(-1 * var(--space-2))) rotate(-1.5deg); }
+.o-body { fill: var(--ink); }
+.o-deep { fill: var(--ink-deep); }
+.o-paper { fill: var(--on-ink); }
+.o-line { fill: var(--ink); opacity: .55; }
+.o-red { fill: var(--ink-red); }
 .ink-sage { --ink: var(--ink-sage); --ink-deep: var(--ink-sage-deep); }
 .ink-brown { --ink: var(--ink-brown); --ink-deep: var(--ink-brown-deep); }
-.ink-red { --ink: var(--ink-red); --ink-deep: var(--ink-red-deep); }
-.spine-title { position: relative; writing-mode: vertical-rl; transform: rotate(180deg); margin: auto 0;
-  padding: var(--space-7) 0 var(--space-3); font: var(--weight-body) var(--text-spine)/1.1 var(--f-mark); letter-spacing: 0.03em; }
-.spine-foot { position: relative; width: 100%; text-align: center; padding: var(--space-2) 0; font-size: var(--text-label); font-weight: var(--weight-strong); }
-.spine:hover, .spine:focus-visible { transform: rotate(calc(var(--tilt) + 2deg)) translateY(calc(-1 * var(--space-2))); }
-.spine:focus-visible { outline-offset: var(--space-1); }
+.shelf-tags { display: flex; gap: var(--space-3); padding: 0 var(--space-5); margin: var(--space-3) 0 0; max-width: none; }
+.tag { display: grid; gap: var(--space-item); width: var(--w); text-align: center; font-size: var(--text-small); line-height: var(--leading-head); }
+.tag a { font-weight: var(--weight-strong); }
+.tag-foot { color: var(--muted); }
+.shelf-row:has(a.item:hover) + .plank + .shelf-tags a { text-decoration-thickness: 2px; }
 
 /* the plank: a carved block, inked, with one gouge line along it */
 .plank { position: relative; display: block; height: var(--plank-h); margin-top: -1px; }
@@ -65,10 +64,10 @@ body:has(.shelves) { overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) {
   .js-shelves .shelf-inner { opacity: 0; transition: opacity var(--motion-fade) ease; }
   .js-shelves .here .shelf-inner { opacity: 1; }
-  .js-shelves .spine { translate: 0 var(--settle-drop); opacity: 0;
+  .js-shelves .item { translate: 0 var(--settle-drop); opacity: 0;
     transition: translate var(--motion-settle) cubic-bezier(.2, .7, .25, 1) calc(400ms + var(--i) * 160ms),
                 opacity var(--motion-settle) ease calc(400ms + var(--i) * 160ms), transform var(--motion-lift) ease; }
-  .js-shelves .here .spine { translate: 0 0; opacity: 1; }
+  .js-shelves .here .item { translate: 0 0; opacity: 1; }
 }
 
 /* ---- the home page preview: each shelf small, side by side ---- */
@@ -76,7 +75,8 @@ body:has(.shelves) { overflow-x: clip; }
 .minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
 .mini { display: grid; gap: var(--space-item); text-decoration: none; padding: var(--space-4) 0; }
 .mini-row { display: flex; align-items: flex-end; gap: var(--space-2); min-height: calc(var(--shelf-row-h) * 0.4); padding: 0 var(--space-4); }
-.mini-spine { position: relative; display: block; width: var(--w); height: var(--h); transform: rotate(var(--tilt)); transform-origin: bottom left; }
+.mini-item { display: block; }
+.mini-item svg { display: block; overflow: visible; }
 .mini .plank { margin-bottom: var(--space-3); }
 .mini-name { font-family: var(--f-head); font-weight: var(--weight-head); font-size: var(--text-h3); }
 .mini-items { color: var(--muted); font-size: var(--text-small); }
@@ -96,7 +96,7 @@ body:has(.shelves) { overflow-x: clip; }
 .shot figcaption { color: var(--muted); font-size: var(--text-small); text-align: center; }
 
 @media (max-width: 700px) {
-  :root { --shelf-row-h: 360px; --text-spine: 1.0625rem; }
+  :root { --shelf-row-h: 360px; }
   .shelf-band { min-height: 84svh; }
   .shelf-row { padding: 0 var(--space-3); }
   .minis { grid-template-columns: 1fr; gap: var(--space-4); }
