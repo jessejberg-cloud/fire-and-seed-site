@@ -56,7 +56,7 @@ body:has(.shelves) { overflow-x: clip; }
 .shelf-row:has(a.item:hover) + .plank + .shelf-tags a { text-decoration-thickness: 2px; }
 
 /* the plank: a carved block, inked, with one gouge line along it */
-.plank { position: relative; display: block; height: var(--plank-h); margin-top: -1px; }
+.plank { position: relative; display: block; height: var(--plank-h); }
 .plank-ink { position: absolute; inset: 0; filter: url(#ink-plank);
   background: linear-gradient(to bottom, var(--ink-black) 0 30%, var(--band, var(--paper)) 30% 37%, var(--ink-black) 37%); }
 
@@ -95,10 +95,13 @@ body:has(.shelves) { overflow-x: clip; }
   color: var(--muted); font-size: var(--text-small); text-align: center; }
 .shot figcaption { color: var(--muted); font-size: var(--text-small); text-align: center; }
 
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   :root { --shelf-row-h: 360px; }
   .shelf-band { min-height: 84svh; }
   .shelf-row { padding: 0 var(--space-3); }
   .minis { grid-template-columns: 1fr; gap: var(--space-4); }
   .shots { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 }
+
+/* grouped links at least --tap-link tall (docs/TOKEN-RULES.md) */
+.band .plain li a, .tag a { display: inline-flex; align-items: center; min-height: var(--tap-link); }
