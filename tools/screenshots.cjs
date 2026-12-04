@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const OUT = path.resolve(__dirname, '..', 'screenshots');
-const PAGES = { home: '/', pointers: '/brainspotting-pointers/', connect: '/connect/', '404': '/nope/' };
+const PAGES = { home: '/', shelves: '/shelves/', 'wide-margin': '/wide-margin/', 'wm-privacy': '/wide-margin/privacy/', terms: '/terms/', pointers: '/brainspotting-pointers/', connect: '/connect/', '404': '/nope/' };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
