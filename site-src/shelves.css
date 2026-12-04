@@ -35,7 +35,7 @@ body:has(.shelves) { overflow-x: clip; }
 .band-prints { --band: var(--band-prints); }
 .shelf-inner { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
 .shelf-inner h2 { margin-bottom: var(--space-5); }
-.shelf-row { display: flex; justify-content: center; align-items: flex-end; gap: var(--space-7); min-height: var(--shelf-row-h); padding: 0 var(--space-5); }
+.shelf-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: var(--space-7); min-height: var(--shelf-row-h); padding: 0 var(--space-5); }
 .shelf-note { color: var(--muted); font-size: var(--text-small); margin: var(--space-5) 0 0; }
 
 /* a thing on the shelf, drawn as itself; its tag sits under the plank */
@@ -49,7 +49,7 @@ body:has(.shelves) { overflow-x: clip; }
 .o-red { fill: var(--ink-red); }
 .ink-sage { --ink: var(--ink-sage); --ink-deep: var(--ink-sage-deep); }
 .ink-brown { --ink: var(--ink-brown); --ink-deep: var(--ink-brown-deep); }
-.shelf-tags { display: flex; justify-content: center; gap: var(--space-7); padding: 0 var(--space-5); margin: var(--space-3) 0 0; max-width: none; }
+.shelf-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-7); padding: 0 var(--space-5); margin: var(--space-3) 0 0; max-width: none; }
 .tag { display: grid; gap: var(--space-item); width: var(--w); text-align: center; font-size: var(--text-small); line-height: var(--leading-head); }
 .tag a { font-weight: var(--weight-strong); }
 .tag-foot { color: var(--muted); }
