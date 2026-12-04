@@ -21,6 +21,9 @@ const KITS = [
 ];
 // Ready-to-ship pointers. Shown only when this list has something in it.
 const READY = [];
+// Wide Margin (Dec 2026 update): the first Fire & Seed product, sold on Google Play.
+const WM_PRICE = '4.99';
+const PLAY_URL = '';   // the Play listing link, once the app is public. Empty: the badge shows as a placeholder.
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -33,11 +36,13 @@ function seam(seed, w = 220) {
 }
 
 // ---------------------------------------------------------------- page shell
-const NAV = [['/brainspotting-pointers/', 'Pointers'], ['/connect/', 'Connect']];
+// Brief (Dec 4 2026): four flat pages, Home · Story · Shelves · Connect. Story waits for Jesse's words.
+const NAV = [['/shelves/', 'Shelves'], ['/connect/', 'Connect']];
 
-function page({ url, title, description, body, schema = [], image = '/assets/og-image.jpg' }) {
+function page({ url, title, description, body, schema = [], image = '/assets/og-image.jpg', script = '' }) {
+  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|brainspotting-pointers)\//.test(url));
   const nav = NAV.map(([href, label]) =>
-    `<a href="${href}"${url === href ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+    `<a href="${href}"${here(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const ld = schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
   return `<!doctype html>
 <html lang="en">
@@ -58,6 +63,8 @@ function page({ url, title, description, body, schema = [], image = '/assets/og-
 <link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/shelves.css">
+${script ? `<script src="${script}" defer></script>` : ''}
 ${ld}
 </head>
 <body>
@@ -71,7 +78,8 @@ ${body}
 </main>
 <footer class="foot">
   ${seam(7, 160)}
-  <p><a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/connect/">Connect</a> · <a href="/wide-margin/privacy/">Wide Margin privacy</a></p>
+  <p><a href="/shelves/">Shelves</a> · <a href="/wide-margin/">Wide Margin</a> · <a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/connect/">Connect</a></p>
+  <p><a href="/wide-margin/privacy/">Wide Margin privacy</a> · <a href="/terms/">Shop terms</a></p>
   <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
   <p class="small">© ${YEAR} Fire &amp; Seed · Made by hand by ${MAKER}</p>
 </footer>
@@ -126,6 +134,55 @@ const FAQ = [
     'Keep it dry, and do not leave it in a hot car or in direct sun. Store it in its leather bag. If the wood looks dry, rub in a little of the beeswax from the kit with a soft cloth. Over time the wood deepens in color.'],
 ];
 
+// ---------------------------------------------------------------- shelves (design brief, Dec 4 2026)
+// One scrolling page, one band per shelf, modelled on the Wide Margin notebook shelf and printed in block-print ink.
+// Shelf names are placeholders (Jesse). Order: software first (business plan, December 2026 update).
+// Each item is a book spine standing on a carved plank; a spine opens the item's own page.
+const SHELVES = [
+  { id: 'apps', name: 'Apps', note: '[One line about this shelf. Jesse writes.]',
+    items: [{ title: 'Wide Margin', foot: `$${WM_PRICE}`, href: '/wide-margin/', ink: 'sage', h: 290, w: 76 }] },
+  { id: 'handmade', name: 'Handmade', note: '[One line about this shelf. Jesse writes.]',
+    items: [{ title: 'Brainspotting pointers', foot: `From $${Math.min(...KITS.map(k => k.price))}`, href: '/brainspotting-pointers/', ink: 'brown', h: 370, w: 84, tilt: -3 }] },
+  { id: 'prints', name: 'Prints', note: '[Posters and card decks come later. Jesse writes this line.]', items: [] },
+];
+// The ink: the same recipe as the mark (tools/mark.cjs): wobbled edges, then paper grain knocked out of the ink.
+const INK_DEFS = `<svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<filter id="ink-spine" x="-6%" y="-3%" width="112%" height="106%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="17" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.7" result="m"/>
+<feComposite in="rough" in2="m" operator="in"/></filter>
+<filter id="ink-plank" x="-2%" y="-40%" width="104%" height="180%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.015 0.06" numOctaves="3" seed="31" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="2" seed="9" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.4 0 0 0 2.9" result="m"/>
+<feComposite in="rough" in2="m" operator="in"/></filter>
+</defs></svg>`;
+const spine = (it, i) => `<a class="spine ink-${it.ink}" href="${it.href}" style="--h:${it.h}px;--w:${it.w}px;--tilt:${it.tilt || 0}deg;--i:${i}">
+  <span class="spine-ink" aria-hidden="true"></span>
+  <span class="spine-title">${esc(it.title)}</span>
+  <span class="spine-foot">${esc(it.foot)}</span>
+</a>`;
+const plank = '<span class="plank" aria-hidden="true"><span class="plank-ink"></span></span>';
+const shelfBand = (s, n) => `
+<section class="shelf-band band-${s.id}" id="${s.id}" aria-labelledby="${s.id}-name">
+  <div class="shelf-inner">
+    <h2 id="${s.id}-name">${esc(s.name)}</h2>
+    <div class="shelf-row">${s.items.map(spine).join('\n')}</div>
+    ${plank}
+    <p class="shelf-note">${esc(s.note)}</p>
+  </div>
+</section>`;
+// the home page's preview: each shelf small, side by side, one link each
+const shelfMini = s => `<a class="mini band-${s.id}" href="/shelves/#${s.id}">
+  <span class="mini-row" aria-hidden="true">${s.items.map(it => `<span class="mini-spine ink-${it.ink}" style="--h:${Math.round(it.h * 0.36)}px;--w:${Math.round(it.w * 0.4)}px;--tilt:${it.tilt || 0}deg"><span class="spine-ink"></span></span>`).join('')}</span>
+  ${plank}
+  <span class="mini-name">${esc(s.name)}</span>
+  <span class="mini-items">${s.items.length ? esc(s.items.map(i => i.title).join(', ')) : 'Coming later'}</span>
+</a>`;
+
 // ---------------------------------------------------------------- pages
 const pages = {};
 
@@ -149,17 +206,11 @@ pages['/'] = page({
   <p>I am Jesse. I am a therapist, and I turn wood. Fire &amp; Seed is where I share the things I make by hand.</p>
 </section>
 
-<section class="band reveal">
+<section class="band band-wide reveal">
   ${seam(11)}
-  <h2>Made here now</h2>
-  <a class="shelf" href="/brainspotting-pointers/">
-    <img src="/assets/photos/pointer-kit.webp" width="420" height="420" alt="An olive wood Brainspotting pointer with its leather bag, glass tips, cloth and beeswax tin">
-    <span class="shelf-text">
-      <span class="shelf-title">Brainspotting pointers</span>
-      <span>Hand-turned from hardwood, with glass tips you choose. Made to order.</span>
-      <span class="more">See the pointers</span>
-    </span>
-  </a>
+  <h2>The shelves</h2>
+  ${INK_DEFS}
+  <div class="minis">${SHELVES.map(shelfMini).join('\n')}</div>
 </section>
 `,
 });
@@ -298,6 +349,124 @@ pages['/connect/'] = page({
 `,
 });
 
+// ---------------------------------------------------------------- the shelves page
+pages['/shelves/'] = page({
+  url: '/shelves/',
+  title: 'Shelves | Fire & Seed',
+  description: 'Everything Fire & Seed makes, one shelf at a time: the Wide Margin app and hand-turned Brainspotting pointers.',
+  script: '/shelves.js',
+  schema: [crumbs(['Home', '/'], ['Shelves', '/shelves/'])],
+  body: `
+${INK_DEFS}
+<h1 class="visually-hidden">Shelves</h1>
+<div class="shelves">${SHELVES.map(shelfBand).join('\n')}
+</div>
+`,
+});
+
+// ---------------------------------------------------------------- Wide Margin (the app's product page)
+// Brief (Dec 4 2026): headline about the problem, real screenshots, short origin story, $4.99 one time, short FAQ,
+// Google Play badge top and bottom. Left out on purpose: animated hero, comparison tables, newsletter, video, reviews.
+// Words in [brackets] are placeholders for Jesse. The FAQ answers are Claude's drafts of his facts, waiting for him.
+const playBadge = where => PLAY_URL
+  ? `<a class="play-badge" href="${PLAY_URL}"><img src="/assets/brand/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>`
+  : `<span class="play-badge placeholder" data-where="${where}">[Google Play badge: the official badge, linked once the app is public]</span>`;
+const WM_SHOTS = ['The dashboard', 'A notebook', 'Adding a to-do', 'A bell'];
+const WM_FAQ = [
+  ['Is it a subscription?', `No. Wide Margin costs $${WM_PRICE}, paid once on Google Play. There is no subscription and there are no ads.`],
+  ['Is it on iPhone?', 'Not yet. Wide Margin is on Android only for now.'],
+  ['What leaves my phone?', 'What you write, say and plan stays on your phone. The app sends only an update check. The privacy page lists every detail.'],
+  ['Will it get updates?', 'Yes, as time allows. This is version 1.'],
+  ['Is it therapy?', 'No. Wide Margin is a planner. It is not therapy, treatment or a clinical tool.'],
+  ['Can I get a refund?', `Google Play handles refunds in the first 48 hours. After that, email me at ${EMAIL}.`],
+];
+pages['/wide-margin/'] = page({
+  url: '/wide-margin/',
+  title: 'Wide Margin: Day Planner for Android | Fire & Seed',
+  description: `Wide Margin keeps your day and your thoughts in one simple, visual place: calendar, notebook, bells and to-dos. $${WM_PRICE} once. No subscription, no ads, no account.`,
+  schema: [
+    { '@context': 'https://schema.org', '@graph': [ORG, {
+      '@type': 'SoftwareApplication', '@id': `${ORIGIN}/wide-margin/#app`,
+      name: 'Wide Margin: Day Planner', operatingSystem: 'Android', applicationCategory: 'LifestyleApplication',
+      publisher: { '@id': `${ORIGIN}/#org` },
+      offers: { '@type': 'Offer', price: WM_PRICE, priceCurrency: 'USD', seller: { '@id': `${ORIGIN}/#org` } },
+    }] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: WM_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    crumbs(['Home', '/'], ['Shelves', '/shelves/'], ['Wide Margin', '/wide-margin/']),
+  ],
+  body: `
+<article class="product app">
+<header class="product-head">
+  <h1>[Headline about the problem. Jesse writes.]</h1>
+  <p class="lede">[One or two lines on what Wide Margin is. Jesse writes.]</p>
+  <p class="price-line"><b>$${WM_PRICE}</b>, once. No subscription. Android.</p>
+  ${playBadge('top')}
+</header>
+<section class="band band-wide" aria-label="Screenshots">
+  <div class="shots">${WM_SHOTS.map(s => `<figure class="shot"><span class="shot-slot">[Screenshot: ${esc(s.toLowerCase())}]</span><figcaption>${esc(s)}</figcaption></figure>`).join('')}</div>
+</section>
+<section class="band">
+  ${seam(41)}
+  <h2>Why I made it</h2>
+  <p>[Origin story. Jesse writes. Facts to cover: I have ADHD, and time management, organizing and scheduling are hard for me. No affordable, simple, visual tool without a subscription worked for me, so I built one. A long build and many testers. This is version 1, made to help others in a similar situation.]</p>
+</section>
+<section class="band">
+  ${seam(43)}
+  <h2>Price</h2>
+  <p class="big-price">$${WM_PRICE}, one time</p>
+  <p>[What the price includes. Jesse writes. Facts: one-time price, version 1, updates as time allows, no lifetime support.]</p>
+</section>
+<section class="band" id="faq">
+  ${seam(47)}
+  <h2>Questions</h2>
+  ${WM_FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+</section>
+<section class="band" id="help">
+  ${seam(53)}
+  <h2>Help</h2>
+  <ul class="plain">
+    <li>Email: <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Wide Margin')}">${EMAIL}</a></li>
+    <li><a href="/wide-margin/privacy/">Privacy policy</a></li>
+    <li><a href="/terms/#app">Shop terms for the app</a></li>
+  </ul>
+  <h2 class="sub">Version notes</h2>
+  <p>[Version 1.0 notes. Jesse writes.]</p>
+</section>
+<section class="band end">
+  <p class="note">Wide Margin is a planner. It is not therapy or treatment.</p>
+  ${playBadge('bottom')}
+</section>
+</article>
+`,
+});
+
+// ---------------------------------------------------------------- shop terms (placeholders until Jesse writes them)
+pages['/terms/'] = page({
+  url: '/terms/',
+  title: 'Shop terms | Fire & Seed',
+  description: 'Shop terms for Fire & Seed: handmade items and the Wide Margin app.',
+  schema: [crumbs(['Home', '/'], ['Shop terms', '/terms/'])],
+  body: `
+<article class="policy-page">
+<header class="policy-head"><h1>Shop terms</h1></header>
+<section class="band" id="handmade">
+  ${seam(59)}
+  <h2>Handmade items</h2>
+  <p>[Shipping and returns for handmade items. Jesse writes.]</p>
+</section>
+<section class="band" id="app">
+  ${seam(61)}
+  <h2>Wide Margin app</h2>
+  <p>[Terms for the app. Jesse writes. Facts: Google Play handles refunds in the first 48 hours; after that, Jesse's own policy. One-time price, version 1, updates as time allows, no lifetime support. A planner, not therapy or treatment.]</p>
+</section>
+<section class="band end">
+  <p class="note">Questions: <a href="mailto:${EMAIL}">${EMAIL}</a></p>
+</section>
+</article>
+`,
+});
+
 // ---------------------------------------------------------------- Wide Margin privacy policy
 // The words live in content/wide-margin-privacy.md (headings, short lines and tables only).
 // The same text is kept in the apps repo at plans/privacy-page.md; change both together.
@@ -336,7 +505,7 @@ pages['/wide-margin/privacy/'] = page({
   url: '/wide-margin/privacy/',
   title: 'Wide Margin Privacy Policy | Fire & Seed',
   description: 'What the Wide Margin app uses, when, why, and what leaves your phone.',
-  schema: [crumbs(['Home', '/'], ['Wide Margin Privacy Policy', '/wide-margin/privacy/'])],
+  schema: [crumbs(['Home', '/'], ['Wide Margin', '/wide-margin/'], ['Wide Margin Privacy Policy', '/wide-margin/privacy/'])],
   body: `<article class="policy-page">\n${privacyBody(fs.readFileSync(path.join(ROOT, 'content', 'wide-margin-privacy.md'), 'utf8'))}</article>\n`,
 });
 
@@ -347,7 +516,7 @@ const notFound = page({
   body: `
 <section class="band first">
   <h1>This page is not here</h1>
-  <p><a href="/brainspotting-pointers/">See the Brainspotting pointers</a> or go <a href="/">home</a>.</p>
+  <p><a href="/shelves/">See the shelves</a> or go <a href="/">home</a>.</p>
 </section>
 `,
 });
@@ -355,7 +524,7 @@ const notFound = page({
 // ---------------------------------------------------------------- AI search: plain summary at /llms.txt
 const llms = `# Fire & Seed
 
-> Fire & Seed (${ORIGIN}) is where ${MAKER}, a therapist and Brainspotting practitioner, sells custom, hand-turned wooden Brainspotting pointers. Orders are by email: ${EMAIL}.
+> Fire & Seed (${ORIGIN}) is where ${MAKER}, a therapist and Brainspotting practitioner, shares the things he makes: the Wide Margin planner app and custom, hand-turned wooden Brainspotting pointers. Pointer orders are by email: ${EMAIL}.
 
 ## Brainspotting pointers
 - Hand-turned one at a time on a lathe from solid hardwood by ${MAKER}.
@@ -366,7 +535,14 @@ const llms = `# Fire & Seed
 - Shipping and tax included in the price. Pay by Venmo or PayPal; custom orders take half as a deposit.
 - Jesse works with each buyer until they are happy with their pointer.
 
+## Wide Margin
+- An Android day planner app by Fire & Seed: calendar, notebook, bells and to-dos in one simple, visual place.
+- $${WM_PRICE}, paid once on Google Play. No subscription, no ads, no account. Data stays on the phone; the app sends only an update check.
+- A planner, not therapy, treatment or a clinical tool.
 ## Pages
+- [Shelves](${ORIGIN}/shelves/): everything Fire & Seed makes, one shelf at a time
+- [Wide Margin](${ORIGIN}/wide-margin/): the app, its price and questions
+- [Wide Margin privacy policy](${ORIGIN}/wide-margin/privacy/)
 - [Brainspotting pointers](${ORIGIN}/brainspotting-pointers/): the pointer, options, prices and questions
 - [Connect](${ORIGIN}/connect/): how to order
 `;
@@ -395,6 +571,8 @@ fs.writeFileSync(path.join(DIST, '_redirects'), `# Netlify redirects
 /pointers                      /brainspotting-pointers/  301
 /brainspotting-pointer         /brainspotting-pointers/  301
 /shop                          /brainspotting-pointers/  301
+/things                        /shelves/                 301
+/wide-margin/help              /wide-margin/#help        301
 https://brainspottingpointers.com/*     ${ORIGIN}/brainspotting-pointers/  301!
 https://www.brainspottingpointers.com/* ${ORIGIN}/brainspotting-pointers/  301!
 https://www.fireandseed.com/*           ${ORIGIN}/:splat  301!

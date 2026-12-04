@@ -1,0 +1,104 @@
+/* Fire & Seed shelves (design brief, Dec 4 2026) and the Wide Margin pages.
+   One band per shelf, modelled on the Wide Margin notebook shelf, printed in block-print ink: the spines and the plank
+   get wobbled edges and paper grain from the SVG filters in tools/build-site.cjs (INK_DEFS), the same recipe as the mark.
+   Kept apart from styles.css on purpose; like it, only tokens below the :root block. */
+:root {
+  /* each shelf its own hue, for orientation (placeholders until Jesse picks: brief, open question "shelf colors") */
+  --band-apps: #e2e4da;      /* sage, thinned */
+  --band-handmade: #e9ddd1;  /* clay, thinned */
+  --band-prints: #e3ded6;    /* greige, one step deeper */
+  /* block-print inks: the mark's black, brown and red, plus a sage ink */
+  --ink-black: #22201d;
+  --ink-sage: #4b5945; --ink-sage-deep: #333e2e;
+  --ink-brown: #5b3b24; --ink-brown-deep: #3c2616;
+  --ink-red: #8f2a1d; --ink-red-deep: #66190f;
+  --on-ink: #f1ebe1;
+  --text-spine: 1.125rem;
+  --text-spine-mini: 0.75rem;
+  --plank-h: 20px;
+  --shelf-row-h: 380px;
+  /* slow and calm: a band fades in, then its books settle onto the plank */
+  --motion-fade: 1.6s;
+  --motion-settle: 1.4s;
+  --motion-lift: 0.45s;
+  --settle-drop: calc(-1 * var(--space-6));
+}
+
+.ink-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---- the shelves page: one band per shelf, about one screen each ---- */
+body:has(.shelves) { overflow-x: clip; }
+.shelves { margin-inline: calc(50% - 50vw); }
+.shelf-band { min-height: 92svh; display: grid; align-content: center; padding: var(--space-7) 0;
+  /* the hue rises and falls at each band's edges, so one shelf fades into the next */
+  background: linear-gradient(to bottom, transparent, var(--band) 22%, var(--band) 78%, transparent); }
+.band-apps { --band: var(--band-apps); }
+.band-handmade { --band: var(--band-handmade); }
+.band-prints { --band: var(--band-prints); }
+.shelf-inner { width: 100%; max-width: var(--narrow); margin: 0 auto; padding: 0 var(--gutter); }
+.shelf-inner h2 { margin-bottom: var(--space-5); }
+.shelf-row { display: flex; align-items: flex-end; gap: var(--space-3); min-height: var(--shelf-row-h); padding: 0 var(--space-5); }
+.shelf-note { color: var(--muted); font-size: var(--text-small); margin: var(--space-5) 0 0; }
+
+/* a book spine: ink body, a deeper band at the foot, two carved lines at the head (as on the app's notebooks) */
+.spine { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: var(--w); height: var(--h); color: var(--on-ink); text-decoration: none;
+  transform: rotate(var(--tilt)); transform-origin: bottom left;
+  transition: transform var(--motion-lift) ease; }
+.spine-ink { position: absolute; inset: 0; filter: url(#ink-spine);
+  background: linear-gradient(to bottom, var(--ink) 0 7%, var(--on-ink) 7% 8%, var(--ink) 8% 10%, var(--on-ink) 10% 11%, var(--ink) 11% 82%, var(--ink-deep) 82%); }
+.ink-sage { --ink: var(--ink-sage); --ink-deep: var(--ink-sage-deep); }
+.ink-brown { --ink: var(--ink-brown); --ink-deep: var(--ink-brown-deep); }
+.ink-red { --ink: var(--ink-red); --ink-deep: var(--ink-red-deep); }
+.spine-title { position: relative; writing-mode: vertical-rl; transform: rotate(180deg); margin: auto 0;
+  padding: var(--space-7) 0 var(--space-3); font: var(--weight-body) var(--text-spine)/1.1 var(--f-mark); letter-spacing: 0.03em; }
+.spine-foot { position: relative; width: 100%; text-align: center; padding: var(--space-2) 0; font-size: var(--text-label); font-weight: var(--weight-strong); }
+.spine:hover, .spine:focus-visible { transform: rotate(calc(var(--tilt) + 2deg)) translateY(calc(-1 * var(--space-2))); }
+.spine:focus-visible { outline-offset: var(--space-1); }
+
+/* the plank: a carved block, inked, with one gouge line along it */
+.plank { position: relative; display: block; height: var(--plank-h); margin-top: -1px; }
+.plank-ink { position: absolute; inset: 0; filter: url(#ink-plank);
+  background: linear-gradient(to bottom, var(--ink-black) 0 30%, var(--band, var(--paper)) 30% 37%, var(--ink-black) 37%); }
+
+/* motion: only with the script (it adds .js-shelves) and only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  .js-shelves .shelf-inner { opacity: 0; transition: opacity var(--motion-fade) ease; }
+  .js-shelves .here .shelf-inner { opacity: 1; }
+  .js-shelves .spine { translate: 0 var(--settle-drop); opacity: 0;
+    transition: translate var(--motion-settle) cubic-bezier(.2, .7, .25, 1) calc(400ms + var(--i) * 160ms),
+                opacity var(--motion-settle) ease calc(400ms + var(--i) * 160ms), transform var(--motion-lift) ease; }
+  .js-shelves .here .spine { translate: 0 0; opacity: 1; }
+}
+
+/* ---- the home page preview: each shelf small, side by side ---- */
+.band.band-wide { max-width: var(--wide); }
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.mini { display: grid; gap: var(--space-item); text-decoration: none; padding: var(--space-4) 0; }
+.mini-row { display: flex; align-items: flex-end; gap: var(--space-2); min-height: calc(var(--shelf-row-h) * 0.4); padding: 0 var(--space-4); }
+.mini-spine { position: relative; display: block; width: var(--w); height: var(--h); transform: rotate(var(--tilt)); transform-origin: bottom left; }
+.mini .plank { margin-bottom: var(--space-3); }
+.mini-name { font-family: var(--f-head); font-weight: var(--weight-head); font-size: var(--text-h3); }
+.mini-items { color: var(--muted); font-size: var(--text-small); }
+.mini:hover .mini-name { text-decoration: underline; text-decoration-color: var(--silver); }
+
+/* ---- Wide Margin product page ---- */
+.price-line { font-size: var(--text-lede); }
+.big-price { font: var(--weight-head) var(--text-h3)/var(--leading-head) var(--f-head); }
+.band h2.sub { font-size: var(--text-h3); margin-top: var(--space-6); }
+.play-badge { display: inline-block; margin-top: var(--space-3); }
+.play-badge img { height: 64px; width: auto; }
+.play-badge.placeholder { padding: var(--space-3) var(--space-4); border: 1px dashed var(--muted); color: var(--muted); font-size: var(--text-small); }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+.shot { margin: 0; display: grid; gap: var(--space-2); }
+.shot-slot { display: grid; place-items: center; aspect-ratio: 9 / 19.5; padding: var(--space-4); border: 1px dashed var(--muted);
+  color: var(--muted); font-size: var(--text-small); text-align: center; }
+.shot figcaption { color: var(--muted); font-size: var(--text-small); text-align: center; }
+
+@media (max-width: 700px) {
+  :root { --shelf-row-h: 360px; --text-spine: 1.0625rem; }
+  .shelf-band { min-height: 84svh; }
+  .shelf-row { padding: 0 var(--space-3); }
+  .minis { grid-template-columns: 1fr; gap: var(--space-4); }
+  .shots { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+}
