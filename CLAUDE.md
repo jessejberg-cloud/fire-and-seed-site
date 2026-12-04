@@ -10,6 +10,7 @@ Read **DECISIONS.md** first, then **SEO-NOTES.md**. The brand brief and business
 - The shop stays separate from his therapy practice: never market to therapy clients.
 - Publishing: work on a branch with a pull request; Netlify builds a preview. **Nothing goes live without Jesse's "approved".**
   Jesse saves Netlify build credits: show local screenshots first, batch pushes.
+- Token rules (Dec 4 2026, all of Jesse's sites): docs/TOKEN-RULES.md. Checks: `node tools/check-tokens.cjs`, `node tools/check-groups.cjs`, `node tools/check-taps.cjs` (serve on 5200 first).
 - After any visual change: build, screenshot every page at 1440 and 390, check, then show Jesse.
 - Add a dated row to DECISIONS.md for every change.
 - A copy of this project lives on Jesse's PC: OneDrive\Office Space\08 Miscellaneous\Fire and Seed.
