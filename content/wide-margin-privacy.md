@@ -1,6 +1,6 @@
 # Wide Margin Privacy Policy
 
-Updated: December 3, 2026
+Updated: December 6, 2026
 
 Words with a ° are in Words, at the end.
 
@@ -58,7 +58,7 @@ Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordi
 | Who holds it | Google. We cannot see it |
 | Secure | End-to-end encrypted° on Android 9 and later, when your phone has a screen lock |
 | Turn off | Phone Settings, Google, Backup (names vary by phone). Turning it off deletes the backup |
-| Move to a new phone | Android copies the app's data, photos, files and recordings included, to your new phone |
+| Move to a new phone | On Android 12 and newer, Android copies the app's data, photos, files and recordings included, to your new phone. On older phones, use Export all first: Android's move does not carry photos, files or recordings there |
 | Back up now, Export all | Saves a file only when you choose, only where you choose. It leaves the phone only if that place is online |
 
 ## Payment
