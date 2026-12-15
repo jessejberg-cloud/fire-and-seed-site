@@ -1,6 +1,6 @@
 # Token rules (all of Jesse's sites)
 
-*Approved by Jesse, Dec 4 2026; rule 9 (folds) added Dec 15 2026, waiting for his "approved". The same file is in Intrinsic Change, Divergent Therapy and Fire & Seed. Change it
+*Approved by Jesse, Dec 4 2026; rule 9 (folds) approved Dec 14 2026. The same file is in Intrinsic Change, Divergent Therapy and Fire & Seed. Change it
 in all three at once.* Read it before any visual change. The values live in the stylesheets as tokens; this page says
 how to use them. Each rule has a check that fails the build check when a page breaks it.
 
