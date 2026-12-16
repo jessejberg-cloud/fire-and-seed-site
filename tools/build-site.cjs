@@ -442,9 +442,9 @@ const WM_SHOTS = [['', ''], ['', ''], ['', ''], ['', '']];   // [file, caption]
 const WM_FAQ = [
   ['Is it a subscription?', `No. Wide Margin costs $${WM_PRICE}, paid once on Google Play. There is no subscription and there are no ads.`],
   ['Is it on iPhone?', 'Not yet. The iPhone version is in progress. Use Notify me to hear when it is out.'],
-  ['What leaves my phone?', 'What you write, say and plan stays on your phone. The app sends only an update check. The privacy page lists every detail.'],
-  ['Will it get updates?', 'Yes, as time allows. This is version 1. Updates are not promised.'],
-  ['What does the price include?', 'Version 1 of Wide Margin, and its updates as time allows. No subscription, no ads, no account, no tech support.'],
+  ['What leaves my phone?', 'What you write, say and plan stays on your phone. The app itself sends only an update check. If you turn on Calendar, your events go to the calendar on your phone, and your Google account may sync them with Google Calendar. The privacy page lists every detail.'],
+  ['Will it get updates?', 'Yes. I plan to keep working on the app to make it better.'],
+  ['What does the price include?', 'Version 1 of Wide Margin and the updates that follow. No subscription, no ads, no account and no tech support line.'],
   ['How do I get help?', `Email me at ${EMAIL}. Feedback is welcome, and I fix problems when I can. There is no tech support line.`],
   ['Where are the version notes?', 'Under "What is in version 1.0" on this page, and in the update notes on Google Play.'],
   ['Is it therapy?', 'No. Wide Margin is a planner. It is not therapy, treatment or medical advice.'],
@@ -707,7 +707,7 @@ pages['/terms/'] = page({
   <p>[Draft for Jesse to review.]</p>
   <ul class="plain">
     <li>Wide Margin costs $${WM_PRICE}, paid once on Google Play. The price is for version 1.</li>
-    <li>Updates come as time allows. Updates are not promised.</li>
+    <li>I plan to keep improving the app. Updates come as time allows.</li>
     <li>Feedback is welcome. I fix problems when I can. There is no tech support.</li>
     <li>Refunds: Google Play handles refunds in the first 48 hours. After that: [my refund policy. Jesse writes.]</li>
     <li>Wide Margin is a planner. It is not therapy, treatment or medical advice.</li>
