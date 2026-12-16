@@ -455,7 +455,7 @@ const WM_V1 = [
   ['To-dos.', 'Designed to avoid overwhelm and pressure. To-dos shows what you would like to get done today, tomorrow and later, in a simple, calm, visual way.'],
   ['Notebooks.', 'A place for longer writing, journaling and general notes. You can organize and sort notebooks in the notebook library. Notebooks offer basic word processing, a table of contents and tabs. Everything is always saved to your phone.'],
   ['Bells.', 'Choose the tone, how often and how long, or record your own sound for any alarm or reminder.'],
-  ['Thought Catcher.', 'Catch ideas and important items with one tap, the moment they come to mind. Speak or type, then choose where in the app they are saved.'],
+  ['Catch thoughts.', 'Catch ideas and important items with one tap, the moment they come to mind. Speak or type, then choose where in the app they are saved.'],
   ['Home screen widget.', 'See your day at a glance, catch ideas and add to-dos from your home screen.'],
 ];
 const WM_NOT_YET = [
@@ -582,7 +582,7 @@ const testerForm = `<form class="form" name="tester-sign-up" method="POST" actio
   <fieldset class="field">
     <legend>What do you think you will use it for most? ${opt}</legend>
     <span class="hint">Choose all that apply.</span>
-    ${['Calendar', 'To-dos', 'Notebooks', 'Bells', 'Thought Catcher'].map(u => `<label class="check"><input type="checkbox" name="uses[]" value="${u}"> ${u}</label>`).join('\n    ')}
+    ${['Calendar', 'To-dos', 'Notebooks', 'Bells', 'Catch thoughts'].map(u => `<label class="check"><input type="checkbox" name="uses[]" value="${u}"> ${u}</label>`).join('\n    ')}
   </fieldset>
   <p class="field"><label class="check"><input type="checkbox" name="age-18" value="Yes" required> I am 18 or older.</label></p>
   <p><button class="button" type="submit">Send</button></p>
