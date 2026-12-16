@@ -4,9 +4,9 @@
    Kept apart from styles.css on purpose; like it, only tokens below the :root block. */
 :root {
   /* each shelf its own hue, for orientation (placeholders until Jesse picks: brief, open question "shelf colors") */
-  --band-apps: #e2e4da;      /* sage, thinned */
-  --band-handmade: #e9ddd1;  /* clay, thinned */
-  --band-prints: #e3ded6;    /* greige, one step deeper */
+  --band-tools: #e2e4da;     /* sage, thinned */
+  --band-objects: #e9ddd1;   /* clay, thinned */
+  --band-paper: #e3ded6;     /* greige, one step deeper */
   /* block-print inks: the mark's black, brown and red, plus a sage ink */
   --ink-black: #22201d;
   --ink-sage: #4b5945; --ink-sage-deep: #333e2e;
@@ -30,13 +30,18 @@ body:has(.shelves) { overflow-x: clip; }
 .shelf-band { min-height: 92svh; display: grid; align-content: center; padding: var(--space-7) 0;
   /* the hue rises and falls at each band's edges, so one shelf fades into the next */
   background: linear-gradient(to bottom, transparent, var(--band) 22%, var(--band) 78%, transparent); }
-.band-apps { --band: var(--band-apps); }
-.band-handmade { --band: var(--band-handmade); }
-.band-prints { --band: var(--band-prints); }
+.band-tools { --band: var(--band-tools); }
+.band-objects { --band: var(--band-objects); }
+.band-paper { --band: var(--band-paper); }
 .shelf-inner { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
 .shelf-inner h2 { margin-bottom: var(--space-5); }
 .shelf-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: var(--space-7); min-height: var(--shelf-row-h); padding: 0 var(--space-5); }
-.shelf-note { color: var(--muted); font-size: var(--text-small); margin: var(--space-5) 0 0; }
+.shelf-note { display: block; color: var(--muted); font-size: var(--text-small); margin: var(--space-5) 0 0; }
+/* a shelf's note shows only when the shelf is picked: hover, keyboard focus, or a tap (shelves.js adds .picked) */
+.shelf-band .shelf-note, .mini .shelf-note, .feature-shelf .shelf-note { opacity: 0; transition: opacity var(--motion-lift) ease; }
+.shelf-band:is(:hover, :focus-within, .picked) .shelf-note, .mini:is(:hover, :focus) .shelf-note,
+.feature-shelf:is(:hover, :focus) .shelf-note { opacity: 1; }
+.mini .shelf-note, .feature-shelf .shelf-note { margin: 0; }
 
 /* a thing on the shelf, drawn as itself; its tag sits under the plank */
 .item { display: block; width: var(--w); transform-origin: bottom center; transition: transform var(--motion-lift) ease; }
@@ -82,7 +87,23 @@ body:has(.shelves) { overflow-x: clip; }
 .mini-items { color: var(--muted); font-size: var(--text-small); }
 .mini:hover .mini-name { text-decoration: underline; text-decoration-color: var(--silver); }
 
+/* the home page's Wide Margin item: the phone on its shelf beside its words and the tester button */
+.feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); align-items: end; margin-bottom: var(--space-6); }
+.feature-shelf { display: grid; gap: var(--space-item); text-decoration: none; padding: var(--space-4) 0; }
+.feature-item { display: flex; justify-content: center; }
+.feature-item svg { display: block; overflow: visible; }
+.feature .plank { margin-bottom: var(--space-3); }
+.feature-shelf:hover .mini-name { text-decoration: underline; text-decoration-color: var(--silver); }
+.feature-name { font: var(--weight-head) var(--text-h2)/var(--leading-head) var(--f-head); margin: 0 0 var(--space-3); }
+.feature-name a { text-decoration: none; }
+.feature-name a:hover { text-decoration: underline; text-decoration-color: var(--silver); }
+.feature-text .plain { margin-bottom: var(--space-4); }
+.minis-2 { grid-template-columns: repeat(2, 1fr); }
+
 /* ---- Wide Margin product page ---- */
+/* long items with a bold first word as their marker (TOKEN-RULES rule 3) */
+.parts { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: grid; gap: var(--space-3); }
+h2:has(+ .parts) { margin-bottom: var(--space-5); }
 .price-line { font-size: var(--text-lede); }
 .big-price { font: var(--weight-head) var(--text-h3)/var(--leading-head) var(--f-head); }
 .band h2.sub { font-size: var(--text-h3); margin-top: var(--space-6); }
@@ -100,6 +121,7 @@ body:has(.shelves) { overflow-x: clip; }
   .shelf-band { min-height: 84svh; }
   .shelf-row { padding: 0 var(--space-3); }
   .minis { grid-template-columns: 1fr; gap: var(--space-4); }
+  .feature { grid-template-columns: 1fr; gap: var(--space-4); }
   .shots { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 }
 

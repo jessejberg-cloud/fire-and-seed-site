@@ -60,6 +60,10 @@
   --radius-card: 14px;
   --radius-pill: 999px;
   --motion-rise: 0.9s;
+
+  /* forms (Dec 16 2026): square fields with a thin ink line, never rounded filled boxes */
+  --field-line: var(--muted);
+  --check: 22px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -151,6 +155,26 @@ details p { padding: 0 0 var(--space-3); }
 .policy-page thead th { font-size: var(--text-label); letter-spacing: .08em; text-transform: uppercase; color: var(--sage); font-weight: var(--weight-body); }
 .policy-page .facts th { width: 34%; }
 .policy-page .grid th[scope="row"] { width: 22%; }
+
+/* forms: the tester sign-up and Notify me (Netlify Forms). Square fields, one thin ink line, today's button. */
+.form { display: grid; gap: var(--space-5); max-width: var(--read); }
+.form p { margin: 0; }
+.form [hidden] { display: none !important; }
+.field { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.field > label:not(.check), .field legend { font-weight: var(--weight-strong); padding: 0; }
+.field legend { margin-bottom: var(--space-2); }
+.hint, .opt { color: var(--muted); font-size: var(--text-small); font-weight: var(--weight-body); }
+.field > .sub-label { font-weight: var(--weight-body); margin-top: var(--space-2); }
+.form input[type=text], .form input[type=email], .form textarea { font: inherit; color: var(--ink); background: var(--card); width: 100%;
+  min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--field-line); border-radius: 0; }
+.form textarea { padding: var(--space-2) var(--space-3); resize: vertical; }
+.check { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap); cursor: pointer; font-weight: var(--weight-body); }
+.check input { width: var(--check); height: var(--check); margin: 0; accent-color: var(--flame); flex: none; }
+.field .row { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+.form .button { border: 0; font: inherit; font-weight: var(--weight-strong); cursor: pointer; }
+.form .button:disabled { opacity: .6; cursor: default; }
+.form-done { font-size: var(--text-lede); }
+.trap { position: absolute; left: -9999px; }
 
 /* footer */
 .foot { max-width: var(--wide); margin: var(--space-6) auto 0; padding: var(--space-6) var(--gutter) var(--space-7); text-align: center; color: var(--muted); font-size: var(--text-small); }
