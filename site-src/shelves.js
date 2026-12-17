@@ -40,3 +40,9 @@
     clearTimeout(timer); timer = setTimeout(settle, IDLE_MS);
   }, { passive: true });
 })();
+// A shelf's note shows when the shelf is picked (Jesse, Dec 16 2026): hover and keyboard focus in CSS, a tap here.
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-pick]'), function (b) {
+    b.addEventListener('click', function (e) { if (!e.target.closest('a')) b.classList.toggle('picked'); });
+  });
+})();

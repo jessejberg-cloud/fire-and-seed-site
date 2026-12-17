@@ -23,7 +23,13 @@ const KITS = [
 const READY = [];
 // Wide Margin (Dec 2026 update): the first Fire & Seed product, sold on Google Play.
 const WM_PRICE = '4.99';
-const PLAY_URL = '';   // the Play listing link, once the app is public. Empty: the badge shows as a placeholder.
+const PLAY_URL = '';   // the Play listing link, once the app is public. Empty: plain words "On Google Play: coming soon."
+// One real Play screenshot inside the drawn phone on the shelf (Jesse, Dec 16 2026). Empty until Jesse uploads the Play
+// screenshots; then e.g. '/assets/wide-margin/shot-1.webp'. WM_SHOTS (below) holds the Wide Margin page's four.
+const WM_SHELF_SHOT = '/assets/wide-margin/dashboard.webp';
+const TESTERS = '/wide-margin/testers/';
+// Hidden from search (Jesse, Dec 16 2026: invite-only feel): noindex, and left out of sitemap.xml and llms.txt.
+const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/']);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -51,7 +57,7 @@ function page({ url, title, description, body, schema = [], image = '/assets/og-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${ORIGIN}${url}">
+${NOINDEX.has(url) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ORIGIN}${url}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fire &amp; Seed">
 <meta property="og:title" content="${esc(title)}">
@@ -79,7 +85,7 @@ ${body}
 <footer class="foot">
   ${seam(7, 160)}
   <p><a href="/shelves/">Shelves</a> · <a href="/wide-margin/">Wide Margin</a> · <a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/connect/">Connect</a></p>
-  <p><a href="/wide-margin/privacy/">Wide Margin privacy</a> · <a href="/terms/">Shop terms</a></p>
+  <p><a href="/wide-margin/privacy/">Wide Margin privacy</a> · <a href="/privacy/">Site privacy</a> · <a href="/terms/">Shop terms</a></p>
   <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
   <p class="small">© ${YEAR} Fire &amp; Seed · Made by hand by ${MAKER}</p>
 </footer>
@@ -138,31 +144,36 @@ const FAQ = [
 // One scrolling page, one band per shelf, modelled on the Wide Margin notebook shelf and printed in block-print ink.
 // Shelf names are placeholders (Jesse). Order: software first (business plan, December 2026 update).
 // Each item stands on a carved plank as itself; the object and its shelf tag open the item's own page.
+// Dec 16 2026 (Chat summary): shelves sorted by material, Tools, Objects, Paper. A shelf is a picture; its note fades in only
+// when the shelf is picked (hover, focus or a tap). Notes are drafts, not yet confirmed by Jesse.
 const SHELVES = [
-  { id: 'apps', name: 'Apps', note: '[One line about this shelf. Jesse writes.]',
+  { id: 'tools', name: 'Tools', note: 'Apps I build and use myself.',
     items: [{ title: 'Wide Margin', foot: `$${WM_PRICE}`, href: '/wide-margin/', kind: 'phone', ink: 'sage' }] },
-  { id: 'handmade', name: 'Handmade', note: '[One line about this shelf. Jesse writes.]',
+  { id: 'objects', name: 'Objects', note: 'Things I make by hand.',
     items: [{ title: 'Brainspotting pointers', foot: `From $${Math.min(...KITS.map(k => k.price))}`, href: '/brainspotting-pointers/', kind: 'pointer', ink: 'brown' }] },
-  { id: 'prints', name: 'Prints', note: '[Posters and card decks come later. Jesse writes this line.]', items: [] },
+  { id: 'paper', name: 'Paper', note: 'Guides, checklists and posters.', items: [] },
 ];
 // Each thing on a shelf is drawn as itself (Jesse, Dec 4 2026: "Other things go on shelves besides books"), cut as a
 // block print: a few hand-placed shapes in ink, then the ink filter wobbles the edges and knocks paper grain out.
 // Fills come from shelves.css (.o-body, .o-deep, .o-paper, .o-line, .o-red), so each shelf's ink is a token.
 const P = pts => `M${pts.map(p => p.join(',')).join('L')}Z`;
 const OBJECTS = {
-  // Wide Margin: a phone standing on a small ledge, its screen a ruled page with a wide red margin line
-  phone: { w: 130, h: 262, svg: () => {
+  // Wide Margin: a phone standing on a small ledge. Its screen is one real Play screenshot (WM_SHELF_SHOT, laid over the ink,
+  // not through the ink filter, so it stays sharp) or, until that file exists, a ruled page with a wide red margin line.
+  // The screen is about 9:16, like the Play screenshots.
+  phone: { w: 150, h: 262, svg: () => {
     const lines = [52, 72, 92, 112, 132, 152, 172, 192].map((y, k) => {
-      const end = [104, 98, 104, 90, 103, 100, 84, 102][k];
-      return `<path class="o-line" d="${P([[48, y], [end, y - 1], [end, y + 2], [48, y + 3]])}"/>`;
+      const end = [122, 114, 120, 104, 119, 116, 98, 118][k];
+      return `<path class="o-line" d="${P([[50, y], [end, y - 1], [end, y + 2], [50, y + 3]])}"/>`;
     }).join('');
-    return `<path class="o-deep" d="${P([[18, 262], [114, 262], [106, 244], [26, 246]])}"/>
-<path class="o-body" d="${P([[14, 9], [62, 5], [116, 4], [119, 128], [121, 244], [64, 246], [10, 247], [12, 126]])}"/>
-<path class="o-paper" d="${P([[24, 28], [108, 25], [110, 124], [111, 224], [22, 227], [23, 126]])}"/>
-<path class="o-red" d="${P([[39, 27], [43, 27], [44, 226], [40, 226]])}"/>
-${lines}
-<path class="o-paper" d="${P([[50, 13], [82, 12], [82, 16], [50, 17]])}"/>`;
-  } },
+    return `<path class="o-deep" d="${P([[20, 262], [132, 262], [124, 244], [28, 246]])}"/>
+<path class="o-body" d="${P([[13, 9], [76, 5], [137, 4], [139, 128], [141, 244], [76, 246], [10, 247], [12, 126]])}"/>
+<path class="o-paper" d="${P([[22, 27], [128, 25], [129, 124], [130, 223], [21, 225], [22, 126]])}"/>
+${WM_SHELF_SHOT ? '' : `<path class="o-red" d="${P([[40, 27], [44, 27], [45, 224], [41, 224]])}"/>
+${lines}`}
+<path class="o-paper" d="${P([[60, 13], [92, 12], [92, 16], [60, 17]])}"/>`;
+  }, over: () => WM_SHELF_SHOT
+    ? `<image href="${WM_SHELF_SHOT}" x="24" y="28" width="104" height="194" preserveAspectRatio="xMidYMid slice"/>` : '' },
   // a Brainspotting pointer standing in a wooden block: turned handle, telescoping rod, a glass tip
   pointer: { w: 120, h: 380, svg: () => `<path class="o-body" d="${P([[16, 380], [106, 380], [100, 334], [22, 337]])}"/>
 <path class="o-paper" d="${P([[26, 352], [96, 350], [96, 353], [26, 355]])}"/>
@@ -177,7 +188,7 @@ ${lines}
 <circle class="o-paper" cx="55" cy="42" r="4"/>` },
 };
 const objectSvg = (it, scale = 1) => { const o = OBJECTS[it.kind];
-  return `<svg viewBox="0 0 ${o.w} ${o.h}" width="${Math.round(o.w * scale)}" height="${Math.round(o.h * scale)}" aria-hidden="true" focusable="false"><g filter="url(#ink-spine)">${o.svg()}</g></svg>`; };
+  return `<svg viewBox="0 0 ${o.w} ${o.h}" width="${Math.round(o.w * scale)}" height="${Math.round(o.h * scale)}" aria-hidden="true" focusable="false"><g filter="url(#ink-spine)">${o.svg()}</g>${o.over ? o.over() : ''}</svg>`; };
 // The ink: the same recipe as the mark (tools/mark.cjs): wobbled edges, then paper grain knocked out of the ink.
 const INK_DEFS = `<svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <filter id="ink-spine" x="-6%" y="-3%" width="112%" height="106%" color-interpolation-filters="sRGB">
@@ -197,7 +208,7 @@ const item = (it, i) => `<a class="item ink-${it.ink}" href="${it.href}" tabinde
 const tag = it => `<span class="tag" style="--w:${OBJECTS[it.kind].w}px"><a href="${it.href}">${esc(it.title)}</a><span class="tag-foot">${esc(it.foot)}</span></span>`;
 const plank = '<span class="plank" aria-hidden="true"><span class="plank-ink"></span></span>';
 const shelfBand = (s, n) => `
-<section class="shelf-band band-${s.id}" id="${s.id}" aria-labelledby="${s.id}-name">
+<section class="shelf-band band-${s.id}" id="${s.id}" aria-labelledby="${s.id}-name" data-pick>
   <div class="shelf-inner">
     <h2 id="${s.id}-name">${esc(s.name)}</h2>
     <div class="shelf-row">${s.items.map(item).join('\n')}</div>
@@ -212,7 +223,29 @@ const shelfMini = s => `<a class="mini band-${s.id}" href="/shelves/#${s.id}">
   ${plank}
   <span class="mini-name">${esc(s.name)}</span>
   <span class="mini-items">${s.items.length ? esc(s.items.map(i => i.title).join(', ')) : 'Coming later'}</span>
+  <span class="shelf-note">${esc(s.note)}</span>
 </a>`;
+// the home page's Wide Margin item (Jesse, Dec 16 2026): the phone on its shelf with one real screen, one line, three points,
+// the price beside "coming soon", and the one action: the tester button
+const WM_LINE = 'Your day and your thoughts, organized the way your brain works.';
+const WM_POINTS = ['Calendar and bells', 'To-dos for Today, Tomorrow and Later', 'Notebooks by typing or voice'];
+const WM_PRICE_LINE = `$${WM_PRICE} once. On Google Play: coming soon.`;
+const testerButton = () => `<p><a class="button" href="${TESTERS}">Sign up to become a tester</a></p>`;
+const featured = s => { const it = s.items[0]; return `<div class="feature band-${s.id}">
+  <a class="feature-shelf" href="/shelves/#${s.id}">
+    <span class="feature-item ink-${it.ink}" aria-hidden="true">${objectSvg(it, 1.15)}</span>
+    ${plank}
+    <span class="mini-name">${esc(s.name)}</span>
+    <span class="shelf-note">${esc(s.note)}</span>
+  </a>
+  <div class="feature-text">
+    <h3 class="feature-name"><a href="${it.href}">${esc(it.title)}</a></h3>
+    <p class="lede">${esc(WM_LINE)}</p>
+    <ul class="plain">${WM_POINTS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="price-line">${esc(WM_PRICE_LINE)}</p>
+    ${testerButton()}
+  </div>
+</div>`; };
 
 // ---------------------------------------------------------------- pages
 const pages = {};
@@ -241,7 +274,8 @@ pages['/'] = page({
   ${seam(11)}
   <h2>The shelves</h2>
   ${INK_DEFS}
-  <div class="minis">${SHELVES.map(shelfMini).join('\n')}</div>
+  ${featured(SHELVES[0])}
+  <div class="minis minis-2">${SHELVES.slice(1).map(shelfMini).join('\n')}</div>
 </section>
 `,
 });
@@ -396,28 +430,65 @@ ${INK_DEFS}
 });
 
 // ---------------------------------------------------------------- Wide Margin (the app's product page)
-// Brief (Dec 4 2026): headline about the problem, real screenshots, short origin story, $4.99 one time, short FAQ,
-// Google Play badge top and bottom. Left out on purpose: animated hero, comparison tables, newsletter, video, reviews.
-// Words in [brackets] are placeholders for Jesse. The FAQ answers are Claude's drafts of his facts, waiting for him.
-const playBadge = where => PLAY_URL
+// Brief (Dec 4 2026): headline, real screenshots, short origin story, $4.99 one time, short FAQ, the action top and bottom.
+// Words: Jesse's, from his Claude Chat summary (Dec 16 2026). Before launch the only action is the tester button, and
+// "On Google Play: coming soon" is plain words, never a greyed-out Google badge (Google's badge rules). At launch, set PLAY_URL:
+// the price line then carries the real, linked badge.
+const playBadge = () => PLAY_URL
   ? `<a class="play-badge" href="${PLAY_URL}"><img src="/assets/brand/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>`
-  : `<span class="play-badge placeholder" data-where="${where}">[Google Play badge: the official badge, linked once the app is public]</span>`;
-const WM_SHOTS = ['The dashboard', 'A notebook', 'Adding a to-do', 'A bell'];
+  : '';
+// The four screenshot spots. Jesse's 8 Play screenshots go here (placement and captions: website project proposes, Jesse approves).
+const WM_SHOTS = [   // [file, caption]: Jesse's Play screenshots (Dec 17 2026), 540x960 WebP, no metadata
+  ['/assets/wide-margin/calendar.webp', 'Calendar'], ['/assets/wide-margin/todos.webp', 'To-dos'],
+  ['/assets/wide-margin/notebooks.webp', 'Notebooks'], ['/assets/wide-margin/notebook-page.webp', 'A notebook page'],
+];
 const WM_FAQ = [
   ['Is it a subscription?', `No. Wide Margin costs $${WM_PRICE}, paid once on Google Play. There is no subscription and there are no ads.`],
-  ['Is it on iPhone?', 'Not yet. Wide Margin is on Android only for now.'],
-  ['What leaves my phone?', 'What you write, say and plan stays on your phone. The app sends only an update check. The privacy page lists every detail.'],
-  ['Will it get updates?', 'Yes, as time allows. This is version 1. Updates are not promised.'],
-  ['What does the price include?', 'Version 1 of Wide Margin, and its updates as time allows. No subscription, no ads, no account, no tech support.'],
+  ['Is it on iPhone?', 'Not yet. The iPhone version is in progress. Use Notify me to hear when it is out.'],
+  ['What leaves my phone?', 'What you write, say and plan stays on your phone. The app itself sends only an update check. If you turn on Calendar, your events go to the calendar on your phone, and your Google account may sync them with Google Calendar. The privacy page lists every detail.'],
+  ['Will it get updates?', 'Yes. I plan to keep working on the app to make it better.'],
+  ['What does the price include?', 'Version 1 of Wide Margin and the updates that follow. No subscription, no ads, no account and no tech support line.'],
   ['How do I get help?', `Email me at ${EMAIL}. Feedback is welcome, and I fix problems when I can. There is no tech support line.`],
-  ['Where are the version notes?', 'Under Version notes on this page, and in the update notes on Google Play.'],
+  ['Where are the version notes?', 'Under "What is in version 1.0" on this page, and in the update notes on Google Play.'],
   ['Is it therapy?', 'No. Wide Margin is a planner. It is not therapy, treatment or medical advice.'],
   ['Can I get a refund?', `Google Play handles refunds in the first 48 hours. After that, email me at ${EMAIL}.`],
 ];
+const WM_V1 = [
+  ['Calendar.', 'A simple, low-stress calendar that shows your day on one screen. It syncs and works well with Google Calendar, and does the everyday things Google Calendar does. It adds transition time before and after events, and lets you set a custom bell for each event.'],
+  ['To-dos.', 'Designed to avoid overwhelm and pressure. To-dos shows what you would like to get done today, tomorrow and later, in a simple, calm, visual way.'],
+  ['Notebooks.', 'A place for longer writing, journaling and general notes. You can organize and sort notebooks in the notebook library. Notebooks offer basic word processing, a table of contents and tabs. Everything is always saved to your phone.'],
+  ['Bells.', 'Choose the tone, how often and how long, or record your own sound for any alarm or reminder.'],
+  ['Catch thoughts.', 'Catch ideas and important items with one tap, the moment they come to mind. Speak or type, then choose where in the app they are saved.'],
+  ['Home screen widget.', 'See your day at a glance, catch ideas and add to-dos from your home screen.'],
+];
+const WM_NOT_YET = [
+  'Sync between devices.',
+  'Adding guests and making video meeting links in the app. You can still join video meetings from the app, and set them up in Google Calendar.',
+  'iPhone: in progress, not yet in formal testing.',
+  'E-ink tablets, such as Boox: in progress. Formal testing will follow the iPhone release.',
+];
+// Netlify Forms (Jesse, Dec 16 2026): a hidden trap field, Netlify's spam filter (Akismet, always on), an email to Jesse.
+// site-src/forms.js sends the form in place and shows the thank-you with the email typed; without scripts, the form posts to
+// a plain thank-you page.
+const trap = `<p class="trap" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>`;
+const notifyForm = `<form class="form" name="notify-me" method="POST" action="/wide-margin/notify-thanks/" data-netlify="true" netlify-honeypot="bot-field" data-thanks="Thank you. I will email you at {email} when the app is released.">
+  <input type="hidden" name="form-name" value="notify-me">
+  ${trap}
+  <p class="field"><label for="nm-email">Email</label>
+    <input id="nm-email" name="email" type="email" autocomplete="email" required></p>
+  <fieldset class="field">
+    <legend>Which devices would you like to hear about?</legend>
+    ${['Android', 'iPhone', 'E-ink tablet'].map(d => `<label class="check"><input type="checkbox" name="devices[]" value="${d}"> ${d}</label>`).join('\n    ')}
+  </fieldset>
+  <p><button class="button" type="submit">Notify me</button></p>
+  <p class="note">I keep your email only to tell you when the app is available, and then I delete it. <a href="/privacy/#notify-me">Privacy</a></p>
+  <p class="form-done" role="status" tabindex="-1" hidden></p>
+</form>`;
 pages['/wide-margin/'] = page({
   url: '/wide-margin/',
-  title: 'Wide Margin: Day Planner for Android | Fire & Seed',
-  description: `Wide Margin keeps your day and your thoughts in one simple, visual place: calendar, notebook, bells and to-dos. $${WM_PRICE} once. No subscription, no ads, no account.`,
+  title: 'Wide Margin: Day Planner | Fire & Seed',
+  description: `Wide Margin keeps your day and your thoughts in one simple, visual place: calendar, to-dos, notebooks and bells. $${WM_PRICE} once. No subscription, no ads, no account.`,
+  script: '/forms.js',
   schema: [
     { '@context': 'https://schema.org', '@graph': [ORG, {
       '@type': 'SoftwareApplication', '@id': `${ORIGIN}/wide-margin/#app`,
@@ -432,29 +503,45 @@ pages['/wide-margin/'] = page({
   body: `
 <article class="product app">
 <header class="product-head">
-  <h1>[Headline about the problem. Jesse writes.]</h1>
-  <p class="lede">[One or two lines on what Wide Margin is. Jesse writes.]</p>
-  <p class="price-line"><b>$${WM_PRICE}</b>, once. No subscription. Android.</p>
-  ${playBadge('top')}
+  <h1>Wide Margin</h1>
+  <p class="lede">A simple, visual day planner. Designed with ADHD in mind, for every kind of brain. Quick to learn and low pressure by design.</p>
+  <p class="price-line">${esc(WM_PRICE_LINE)}</p>
+  ${playBadge()}
+  ${testerButton()}
 </header>
 <section class="band band-wide" aria-label="Screenshots">
-  <div class="shots">${WM_SHOTS.map(s => `<figure class="shot"><span class="shot-slot">[Screenshot: ${esc(s.toLowerCase())}]</span><figcaption>${esc(s)}</figcaption></figure>`).join('')}</div>
+  <div class="shots">${WM_SHOTS.map(([f, c], i) => `<figure class="shot">${f
+    ? `<img src="${f}" width="540" height="960" alt="${esc(c)}" loading="lazy">`
+    : `<span class="shot-slot">[Play screenshot ${i + 1}]</span>`}${c ? `<figcaption>${esc(c)}</figcaption>` : ''}</figure>`).join('')}</div>
 </section>
 <section class="band">
   ${seam(41)}
   <h2>Why I made it</h2>
-  <p>[Origin story. Jesse writes. Facts to cover: I have ADHD, and time management, organizing and scheduling are hard for me. No affordable, simple, visual tool without a subscription worked for me, so I built one. A long build and many testers. This is version 1, made to help others in a similar situation.]</p>
+  <p>ADHD has made time management, remembering to-dos and organizing practical things challenging for me. I could not find a planner that was simple, visual and affordable with no subscription. That is why I started Wide Margin. Over the past year, I have made many changes to get it right.</p>
 </section>
 <section class="band">
   ${seam(43)}
-  <h2>Price</h2>
-  <p class="big-price">$${WM_PRICE}, one time</p>
-  <p>[What the price includes. Jesse writes. Facts: one-time price, version 1, updates as time allows, no lifetime support.]</p>
+  <h2>What the price includes</h2>
+  <p>Wide Margin costs $${WM_PRICE}, paid once, with no subscription fee. I will keep updating it so it continues to work well, and I hope to add helpful features based on feedback. The app includes a guide that answers the most common questions. If something is missing, please let me know.</p>
+</section>
+<section class="band" id="version-1">
+  ${seam(45)}
+  <h2>What is in version 1.0</h2>
+  <ul class="parts">${WM_V1.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ul>
+  <h2 class="sub">Not yet</h2>
+  <ul class="plain">${WM_NOT_YET.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  <p>The Android version is in testing now. The public release is coming soon.</p>
 </section>
 <section class="band" id="faq">
   ${seam(47)}
   <h2>Questions</h2>
   ${WM_FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+</section>
+<section class="band" id="notify">
+  ${seam(49)}
+  <h2>Notify me</h2>
+  <p>Notify me when the app is released.</p>
+  ${notifyForm}
 </section>
 <section class="band" id="help">
   ${seam(53)}
@@ -464,12 +551,140 @@ pages['/wide-margin/'] = page({
     <li><a href="/wide-margin/privacy/">Privacy policy</a></li>
     <li><a href="/terms/#app">Shop terms for the app</a></li>
   </ul>
-  <h2 class="sub">Version notes</h2>
-  <p>[Version 1.0 notes. Jesse writes.]</p>
 </section>
 <section class="band end">
   <p class="note">Wide Margin is a planner. It is not therapy, treatment or medical advice.</p>
-  ${playBadge('bottom')}
+  ${playBadge()}
+  ${testerButton()}
+</section>
+</article>
+`,
+});
+
+// ---------------------------------------------------------------- the tester sign-up (Jesse, Dec 16 2026)
+// Hidden from search: noindex, and left out of sitemap.xml and llms.txt. Android only, United States, 18 or older.
+// Words: Jesse's Claude Chat summary (Dec 16 2026).
+const opt = '<span class="opt">(optional)</span>';
+const testerForm = `<form class="form" name="tester-sign-up" method="POST" action="/wide-margin/testers/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-thanks="Thank you. Within a few days, I will email you at {email} with a link and a short guide to getting set up as a tester. The email will come from ${EMAIL}.">
+  <input type="hidden" name="form-name" value="tester-sign-up">
+  ${trap}
+  <p class="field"><label for="t-name">Name</label>
+    <input id="t-name" name="name" type="text" autocomplete="name" required></p>
+  <p class="field"><label for="t-email">Email</label>
+    <span class="hint" id="t-email-hint">Open the Play Store app and tap your picture at the top right. Use the email shown there.</span>
+    <input id="t-email" name="email" type="email" autocomplete="email" aria-describedby="t-email-hint" required></p>
+  <p class="field"><label for="t-heard">How did you hear about Wide Margin? ${opt}</label>
+    <input id="t-heard" name="heard" type="text"></p>
+  <fieldset class="field">
+    <legend>Have planners, organizers or to-do apps been hard for you to use before? ${opt}</legend>
+    <span class="row"><label class="check"><input type="radio" name="planners-hard" value="Yes"> Yes</label>
+    <label class="check"><input type="radio" name="planners-hard" value="No"> No</label></span>
+    <label class="sub-label" for="t-hard-why">If yes, what made them hard? ${opt}</label>
+    <textarea id="t-hard-why" name="planners-hard-why" rows="3"></textarea>
+  </fieldset>
+  <fieldset class="field">
+    <legend>What do you think you will use it for most? ${opt}</legend>
+    <span class="hint">Choose all that apply.</span>
+    ${['Calendar', 'To-dos', 'Notebooks', 'Bells', 'Catch thoughts'].map(u => `<label class="check"><input type="checkbox" name="uses[]" value="${u}"> ${u}</label>`).join('\n    ')}
+  </fieldset>
+  <p class="field"><label class="check"><input type="checkbox" name="age-18" value="Yes" required> I am 18 or older.</label></p>
+  <p><button class="button" type="submit">Send</button></p>
+  <p class="note">I use what you send only for the test, and I will delete it when the test ends. <a href="/privacy/#tester-sign-up">Privacy</a></p>
+  <p class="form-done" role="status" tabindex="-1" hidden></p>
+</form>`;
+pages['/wide-margin/testers/'] = page({
+  url: '/wide-margin/testers/',
+  title: 'Sign up to become a Wide Margin tester | Fire & Seed',
+  description: 'Test the Wide Margin planner app on your Android phone. Free for testers.',
+  script: '/forms.js',
+  body: `
+<article class="product app testers">
+<header class="product-head">
+  <h1>Sign up to become a Wide Margin tester</h1>
+  <p class="lede">Thank you for helping me test Wide Margin!</p>
+  <p class="note fine">Wide Margin is a planner. It is not therapy, treatment or medical advice.</p>
+</header>
+<section class="band">
+  <h2>Requirements</h2>
+  <ul class="plain">
+    <li>An Android phone with the Google Play Store and a Google account.</li>
+    <li>Sign up as a tester on Google Play. I will send you a code, so the app is free.</li>
+    <li>You must be 18 or older.</li>
+    <li>The test is for my friends and family in the United States.</li>
+  </ul>
+</section>
+<section class="band">
+  <h2>Other important information</h2>
+  <ul class="plain">
+    <li>You do not need to pay for the app. I will send you a code.</li>
+    <li>Please use the app as often as you can. Daily use is best, but there is no requirement and no pressure.</li>
+    <li>Once you sign up, you stay a tester until the end of the testing period.</li>
+    <li>Please send me feedback about bugs, glitches and ideas to make the app better. Use the speech bubble at the top of the app, or write me directly.</li>
+    <li>Everything you add to the app, such as notes, to-dos and events, is private and stays on your phone, even during the test.</li>
+  </ul>
+</section>
+<section class="band end" id="sign-up">
+  ${seam(71)}
+  ${testerForm}
+</section>
+</article>
+`,
+});
+// Without scripts, the forms post to these plain pages (they cannot show the email typed).
+pages['/wide-margin/testers/thanks/'] = page({
+  url: '/wide-margin/testers/thanks/', title: 'Thank you | Fire & Seed', description: 'Thank you for signing up to test Wide Margin.',
+  body: `
+<section class="band first">
+  <h1>Thank you</h1>
+  <p>Within a few days, I will email you with a link and a short guide to getting set up as a tester. The email will come from ${EMAIL}.</p>
+  <p><a href="/wide-margin/">Back to Wide Margin</a></p>
+</section>
+`,
+});
+pages['/wide-margin/notify-thanks/'] = page({
+  url: '/wide-margin/notify-thanks/', title: 'Thank you | Fire & Seed', description: 'Thank you. You will hear when Wide Margin is released.',
+  body: `
+<section class="band first">
+  <h1>Thank you</h1>
+  <p>I will email you when the app is released.</p>
+  <p><a href="/wide-margin/">Back to Wide Margin</a></p>
+</section>
+`,
+});
+
+// ---------------------------------------------------------------- site privacy: the two sign-up forms (Jesse, Dec 16 2026)
+// The app's own privacy page (/wide-margin/privacy/) stays about the app and word for word with the apps repo copy.
+const factRows = rows => `<table class="facts"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+pages['/privacy/'] = page({
+  url: '/privacy/',
+  title: 'Privacy | Fire & Seed',
+  description: 'What Fire & Seed collects through its sign-up forms, why, where it goes and how long it is kept.',
+  schema: [crumbs(['Home', '/'], ['Privacy', '/privacy/'])],
+  body: `
+<article class="policy-page">
+<header class="policy-head"><h1>Privacy</h1>
+  <p class="note">For the Wide Margin app itself, see the <a href="/wide-margin/privacy/">Wide Margin privacy policy</a>.</p></header>
+<section class="band policy" id="tester-sign-up">
+  ${seam(73)}
+  <h2>Tester sign-up</h2>
+  ${factRows([
+    ['What I collect', 'Your name, your email, and any answers you choose to give on the sign-up form.'],
+    ['Why', 'To add you to the Google Play tester list, send you the link, your code and a short guide, and learn what testers need.'],
+    ['Where it goes', 'The form is handled by Netlify, the company that hosts this site, and checked by Akismet, the spam filter Netlify uses. It is then sent to my email. Your email is added to the Wide Margin tester list on Google Play.'],
+    ['How long I keep it', 'Until the public release of Wide Margin. Then I delete it. Google Play keeps its own records under Google’s privacy policy.'],
+  ])}
+  <p class="note">I do not sell or share it.</p>
+  <p class="note">To have it deleted sooner, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+</section>
+<section class="band policy" id="notify-me">
+  ${seam(79)}
+  <h2>Notify me</h2>
+  ${factRows([
+    ['What I collect', 'Your email and the devices you chose.'],
+    ['Where it goes', 'The form is handled by Netlify and checked by Akismet. It is then sent to my email.'],
+    ['Why', 'To tell you when Wide Margin is available.'],
+    ['How long I keep it', 'Until I send that email. Then I delete it.'],
+  ])}
 </section>
 </article>
 `,
@@ -501,7 +716,7 @@ pages['/terms/'] = page({
   <p>[Draft for Jesse to review.]</p>
   <ul class="plain">
     <li>Wide Margin costs $${WM_PRICE}, paid once on Google Play. The price is for version 1.</li>
-    <li>Updates come as time allows. Updates are not promised.</li>
+    <li>I plan to keep improving the app. Updates come as time allows.</li>
     <li>Feedback is welcome. I fix problems when I can. There is no tech support.</li>
     <li>Refunds: Google Play handles refunds in the first 48 hours. After that: [my refund policy. Jesse writes.]</li>
     <li>Wide Margin is a planner. It is not therapy, treatment or medical advice.</li>
@@ -584,13 +799,14 @@ const llms = `# Fire & Seed
 - Jesse works with each buyer until they are happy with their pointer.
 
 ## Wide Margin
-- An Android day planner app by Fire & Seed: calendar, notebook, bells and to-dos in one simple, visual place.
+- An Android day planner app by Fire & Seed: calendar, to-dos, notebooks and bells in one simple, visual place. In testing now; public release coming soon.
 - $${WM_PRICE}, paid once on Google Play. No subscription, no ads, no account. Data stays on the phone; the app sends only an update check.
 - A planner, not therapy, treatment or a clinical tool.
 ## Pages
 - [Shelves](${ORIGIN}/shelves/): everything Fire & Seed makes, one shelf at a time
 - [Wide Margin](${ORIGIN}/wide-margin/): the app, its price and questions
 - [Wide Margin privacy policy](${ORIGIN}/wide-margin/privacy/)
+- [Site privacy](${ORIGIN}/privacy/): what the site's sign-up forms collect
 - [Brainspotting pointers](${ORIGIN}/brainspotting-pointers/): the pointer, options, prices and questions
 - [Connect](${ORIGIN}/connect/): how to order
 `;
@@ -611,7 +827,7 @@ fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(pages).map(u => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}
+${Object.keys(pages).filter(u => !NOINDEX.has(u)).map(u => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 // Old addresses people may still have. brainspottingpointers.com is on Jesse's old flier.
