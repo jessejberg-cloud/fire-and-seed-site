@@ -601,20 +601,26 @@ pages['/wide-margin/testers/'] = page({
 <article class="product app testers">
 <header class="product-head">
   <h1>Sign up to become a Wide Margin tester</h1>
-  <p class="lede">Thank you for your interest in helping me test Wide Margin. Testers use the app for 14 days and tell me what is working and what is not.</p>
-  <p>The test is open to my friends and family in the United States. You need an Android phone with the Google Play Store and a Google account, and you must be 18 or older.</p>
+  <p class="lede">Thank you for helping me test Wide Margin!</p>
   <p class="note">Wide Margin is a planner. It is not therapy, treatment or medical advice.</p>
 </header>
 <section class="band">
-  ${seam(67)}
-  <h2>What testing means</h2>
+  <h2>Requirements</h2>
   <ul class="plain">
-    <li>The app is free for testers. I will send you a code so you get it free. After release, it will cost $${WM_PRICE}, paid once.</li>
-    <li>Please try to use the app once a day if you can. It is okay to miss days.</li>
-    <li>You sign up once. You stay a tester until you choose to leave. Please do not leave the test for at least 14 days.</li>
-    <li>I am working on the app every day: fixing bugs and glitches, improving how it works and how it looks, and considering new features that fit.</li>
-    <li>I welcome your thoughts on your experience, good or bad, and ideas for the future. Tap the speech bubble at the top of the app to send feedback, or email or text me.</li>
-    <li>Your notes stay on your phone. Only what you choose to send me reaches me.</li>
+    <li>An Android phone with the Google Play Store and a Google account.</li>
+    <li>Sign up as a tester on Google Play. I will send you a code, so the app is free.</li>
+    <li>You must be 18 or older.</li>
+    <li>The test is for my friends and family in the United States.</li>
+  </ul>
+</section>
+<section class="band">
+  <h2>Other important information</h2>
+  <ul class="plain">
+    <li>You do not need to pay for the app. I will send you a code.</li>
+    <li>Please use the app as often as you can. Daily use is best, but there is no requirement and no pressure.</li>
+    <li>Once you sign up, you stay a tester until the end of the testing period. Please stay in the test for at least 14 days.</li>
+    <li>Please send me feedback about bugs, glitches and ideas to make the app better. Use the speech bubble at the top of the app, or write me directly.</li>
+    <li>Everything you add to the app, such as notes, to-dos and events, is private and stays on your phone, even during the test.</li>
   </ul>
 </section>
 <section class="band end" id="sign-up">
