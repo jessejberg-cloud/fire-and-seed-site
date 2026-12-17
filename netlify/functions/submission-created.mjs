@@ -10,7 +10,11 @@ const HTML = `<p>Thank you for asking to hear about Wide Margin. I will email yo
 
 const okEmail = e => typeof e === 'string' && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
-export async function handler(event, _context, f = fetch) {
+// Netlify passes (event, context, callback): the third argument is Lambda's callback, never a fetch.
+// So the Brevo calls live in notify(), which tests can give a pretend fetch.
+export const handler = event => notify(event, fetch);
+
+export async function notify(event, f) {
   let payload;
   try { payload = JSON.parse(event.body || '{}').payload || {}; } catch { return { statusCode: 400 }; }
   if (payload.form_name !== 'notify-me') return { statusCode: 200, body: 'not notify-me' };
