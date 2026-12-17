@@ -92,4 +92,4 @@ function line({ id = 'fsh', title = 'Fire and Seed, home' } = {}) {
 <text x="196" y="150" font-size="96" textLength="380" lengthAdjust="spacingAndGlyphs">FIRE &amp; SEED</text></g></svg>`;
 }
 
-module.exports = { symbol, lockup, line, INK };
+module.exports = { symbol, lockup, line, brush, INK };

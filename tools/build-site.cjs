@@ -42,11 +42,14 @@ function seam(seed, w = 220) {
 }
 
 // ---------------------------------------------------------------- page shell
-// Brief (Dec 4 2026): four flat pages, Home · Story · Shelves · Connect. Story waits for Jesse's words.
-const NAV = [['/shelves/', 'Shelves'], ['/connect/', 'Connect']];
+// Brief (Dec 4 2026): four flat pages. Jesse, Dec 17 2026: the menu is Shelves · About · Become a tester; Connect folds
+// into About (/connect/ redirects there), and the tester sign-up is the site's main job for now.
+const NAV = [['/shelves/', 'Shelves'], ['/about/', 'About'], [TESTERS, 'Become a tester']];
+// A short stamped line under the top bar (Jesse, Dec 17 2026): sets the top bar apart from the big mark. Not full width.
+const STAMP_LINE = `<div class="top-rule" aria-hidden="true"><svg viewBox="0 0 420 14" preserveAspectRatio="none" focusable="false"><g filter="url(#ink-spine)">${mark.brush([[4, 8, 1.2], [40, 7, 3.4], [120, 7.6, 4.2], [210, 6.6, 4.6], [300, 7.4, 4], [380, 6.8, 3], [416, 7.4, 1]], 8)}</g></svg></div>`;
 
 function page({ url, title, description, body, schema = [], image = '/assets/og-image.jpg', script = '' }) {
-  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|brainspotting-pointers)\//.test(url));
+  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS));
   const nav = NAV.map(([href, label]) =>
     `<a href="${href}"${here(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const ld = schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
@@ -79,12 +82,14 @@ ${ld}
   <a class="brand" href="/">${mark.line()}</a>
   <nav aria-label="Main">${nav}</nav>
 </header>
+${INK_DEFS}
+${STAMP_LINE}
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
   ${seam(7, 160)}
-  <p><a href="/shelves/">Shelves</a> · <a href="/wide-margin/">Wide Margin</a> · <a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/connect/">Connect</a></p>
+  <p><a href="/shelves/">Shelves</a> · <a href="/wide-margin/">Wide Margin</a> · <a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/about/">About</a></p>
   <p><a href="/wide-margin/privacy/">Wide Margin privacy</a> · <a href="/privacy/">Site privacy</a> · <a href="/terms/">Shop terms</a></p>
   <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
   <p class="small">© ${YEAR} Fire &amp; Seed · Made by hand by ${MAKER}</p>
@@ -146,13 +151,15 @@ const FAQ = [
 // Each item stands on a carved plank as itself; the object and its shelf tag open the item's own page.
 // Dec 16 2026 (Chat summary): shelves sorted by material, Tools, Objects, Paper. A shelf is a picture; its note fades in only
 // when the shelf is picked (hover, focus or a tap). Notes are drafts, not yet confirmed by Jesse.
-const SHELVES = [
+const ALL_SHELVES = [
   { id: 'tools', name: 'Tools', note: 'Apps I build and use myself.',
     items: [{ title: 'Wide Margin', foot: `$${WM_PRICE}`, href: '/wide-margin/', kind: 'phone', ink: 'sage' }] },
   { id: 'objects', name: 'Objects', note: 'Things I make by hand.',
     items: [{ title: 'Brainspotting pointers', foot: `From $${Math.min(...KITS.map(k => k.price))}`, href: '/brainspotting-pointers/', kind: 'pointer', ink: 'brown' }] },
   { id: 'paper', name: 'Paper', note: 'Guides, checklists and posters.', items: [] },
 ];
+// Jesse, Dec 17 2026: an empty shelf is hidden for now (Paper), on the home page and on /shelves/.
+const SHELVES = ALL_SHELVES.filter(s => s.items.length);
 // Each thing on a shelf is drawn as itself (Jesse, Dec 4 2026: "Other things go on shelves besides books"), cut as a
 // block print: a few hand-placed shapes in ink, then the ink filter wobbles the edges and knocks paper grain out.
 // Fills come from shelves.css (.o-body, .o-deep, .o-paper, .o-line, .o-red), so each shelf's ink is a token.
@@ -203,10 +210,22 @@ const INK_DEFS = `<svg class="ink-defs" width="0" height="0" aria-hidden="true" 
 <feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="2" seed="9" result="g"/>
 <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.4 0 0 0 2.9" result="m"/>
 <feComposite in="rough" in2="m" operator="in"/></filter>
+<filter id="wood-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.0035 0.42" numOctaves="3" seed="23" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0.29  0 0 0 0 0.2  0 0 0 0 0.15  1.6 0 0 0 -0.62"/>
+<feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="ink-box" x="-3%" y="-8%" width="106%" height="116%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="41" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.55" result="m"/>
+<feComposite in="rough" in2="m" operator="in"/></filter>
 </defs></svg>`;
 const item = (it, i) => `<a class="item ink-${it.ink}" href="${it.href}" tabindex="-1" aria-hidden="true" style="--w:${OBJECTS[it.kind].w}px;--i:${i}">${objectSvg(it)}</a>`;
 const tag = it => `<span class="tag" style="--w:${OBJECTS[it.kind].w}px"><a href="${it.href}">${esc(it.title)}</a><span class="tag-foot">${esc(it.foot)}</span></span>`;
-const plank = '<span class="plank" aria-hidden="true"><span class="plank-ink"></span></span>';
+// The shelf board (Jesse, Dec 17 2026: "make it a dark brown that's close to black ... more like a dark wood"): a lit top edge,
+// a front face with long grain (stretched noise, filter wood-grain in INK_DEFS) and a soft shadow under it.
+const plank = '<span class="plank" aria-hidden="true"><svg viewBox="0 0 1000 24" preserveAspectRatio="none" focusable="false"><rect class="wood-top" width="1000" height="6"/><rect class="wood-face" y="5" width="1000" height="19"/><rect y="5" width="1000" height="19" filter="url(#wood-grain)"/></svg></span>';
 const shelfBand = (s, n) => `
 <section class="shelf-band band-${s.id}" id="${s.id}" aria-labelledby="${s.id}-name" data-pick>
   <div class="shelf-inner">
@@ -217,41 +236,31 @@ const shelfBand = (s, n) => `
     <p class="shelf-note">${esc(s.note)}</p>
   </div>
 </section>`;
-// the home page's preview: each shelf small, side by side, one link each
-const shelfMini = s => `<a class="mini band-${s.id}" href="/shelves/#${s.id}">
-  <span class="mini-row" aria-hidden="true">${s.items.map(it => `<span class="mini-item ink-${it.ink}">${objectSvg(it, 0.4)}</span>`).join('')}</span>
+// The home page's one shelf (Jesse, Dec 17 2026): a single dark wood board all the way across, each thing standing on it as
+// itself. No heading on screen; a thing's shelf name ("Tools", "Objects") and its title show only on hover, keyboard focus,
+// or a tap on the shelf (shelves.js adds .picked).
+const homeShelf = () => `<section class="home-shelf" aria-labelledby="shelf-h" data-pick>
+  <h2 id="shelf-h" class="visually-hidden">Shelves</h2>
+  <div class="ledge">${SHELVES.flatMap(s => s.items.map(it => `
+    <a class="ledge-item ink-${it.ink}" href="${it.href}">
+      <span class="ledge-obj" aria-hidden="true">${objectSvg(it, it.kind === 'pointer' ? 0.74 : 1)}</span>
+      <span class="ledge-label"><span class="ledge-shelf">${esc(s.name)}</span> <span class="ledge-title">${esc(it.title)}</span></span>
+    </a>`)).join('')}
+  </div>
   ${plank}
-  <span class="mini-name">${esc(s.name)}</span>
-  <span class="mini-items">${s.items.length ? esc(s.items.map(i => i.title).join(', ')) : 'Coming later'}</span>
-  <span class="shelf-note">${esc(s.note)}</span>
-</a>`;
-// the home page's Wide Margin item (Jesse, Dec 16 2026): the phone on its shelf with one real screen, one line, three points,
-// the price beside "coming soon", and the one action: the tester button
-const WM_LINE = 'Your day and your thoughts, organized the way your brain works.';
-const WM_POINTS = ['Calendar and bells', 'To-dos for Today, Tomorrow and Later', 'Notebooks by typing or voice'];
+  <span class="brackets" aria-hidden="true"><span></span><span></span></span>
+</section>`;
 const WM_PRICE_LINE = `$${WM_PRICE} once. On Google Play: coming soon.`;
 const testerButton = () => `<p><a class="button" href="${TESTERS}">Sign up to become a tester</a></p>`;
-const featured = s => { const it = s.items[0]; return `<div class="feature band-${s.id}">
-  <a class="feature-shelf" href="/shelves/#${s.id}">
-    <span class="feature-item ink-${it.ink}" aria-hidden="true">${objectSvg(it, 1.15)}</span>
-    ${plank}
-    <span class="mini-name">${esc(s.name)}</span>
-    <span class="shelf-note">${esc(s.note)}</span>
-  </a>
-  <div class="feature-text">
-    <h3 class="feature-name"><a href="${it.href}">${esc(it.title)}</a></h3>
-    <p class="lede">${esc(WM_LINE)}</p>
-    <ul class="plain">${WM_POINTS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="price-line">${esc(WM_PRICE_LINE)}</p>
-    ${testerButton()}
-  </div>
-</div>`; };
+// The approved intro line (Jesse, Dec 17 2026, "yes"), in a stamped box under the mark, with no title.
+const INTRO = 'A small, growing shop of things I make by hand. Simple, well made and easy to use, for every kind of brain.';
 
 // ---------------------------------------------------------------- pages
 const pages = {};
 
 pages['/'] = page({
   url: '/',
+  script: '/shelves.js',
   title: 'Fire & Seed | Hand-turned Brainspotting pointers by Jesse Jonesberg',
   description: 'Fire & Seed is where Jesse Jonesberg, a therapist and Brainspotting practitioner, shares the things he makes by hand. Right now that is custom, hand-turned wooden Brainspotting pointers.',
   schema: [{ '@context': 'https://schema.org', '@graph': [ORG, PERSON, {
@@ -264,19 +273,15 @@ pages['/'] = page({
   <p class="motto">Some seeds only open in fire.</p>
 </section>
 
-<section class="band reveal">
-  ${seam(3)}
-  <h2>What this place is</h2>
-  <p>I am Jesse. I am a therapist, and I turn wood. Fire &amp; Seed is where I share the things I make by hand.</p>
+<p class="intro"><span class="intro-ink" aria-hidden="true"></span><span class="intro-text">${esc(INTRO)}</span></p>
+
+<section class="news" aria-labelledby="news-h">
+  <h2 id="news-h" class="news-label">New</h2>
+  <p><a href="/wide-margin/">Wide Margin</a>, a simple, visual day planner app. Testers wanted.</p>
+  ${testerButton()}
 </section>
 
-<section class="band band-wide reveal">
-  ${seam(11)}
-  <h2>The shelves</h2>
-  ${INK_DEFS}
-  ${featured(SHELVES[0])}
-  <div class="minis minis-2">${SHELVES.slice(1).map(shelfMini).join('\n')}</div>
-</section>
+${homeShelf()}
 `,
 });
 
@@ -399,18 +404,36 @@ ${ready}
 `,
 });
 
-pages['/connect/'] = page({
-  url: '/connect/',
-  title: 'Connect | Fire & Seed',
-  description: 'Email Jesse Jonesberg at Fire & Seed about a custom hand-turned Brainspotting pointer.',
-  schema: [crumbs(['Home', '/'], ['Connect', '/connect/'])],
+// About (Jesse, Dec 17 2026; words approved "yes"): the shop in general terms, then a short, human "About me".
+// Connect folds in here; /connect/ redirects. The only link to his other work is Intrinsic Change (the shop stays apart from
+// his therapy practice).
+pages['/about/'] = page({
+  url: '/about/',
+  title: 'About | Fire & Seed',
+  description: 'Fire & Seed is a small online shop for things Jesse Jonesberg makes by hand. It is new and still growing.',
+  schema: [{ '@context': 'https://schema.org', '@graph': [ORG, PERSON, {
+    '@type': 'AboutPage', '@id': `${ORIGIN}/about/#page`, url: `${ORIGIN}/about/`, name: 'About Fire & Seed',
+    about: { '@id': `${ORIGIN}/#org` }, mainEntity: { '@id': `${ORIGIN}/#jesse` },
+  }] }, crumbs(['Home', '/'], ['About', '/about/'])],
   body: `
-<section class="band first">
-  <h1>Connect</h1>
-  <p>Orders and questions come to my email for now. I read every one.</p>
-  <p><a class="button" href="${ORDER_MAILTO}">Email me</a></p>
-  <p class="note"><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+<article class="about">
+<section class="band first-tight">
+  <h1>About</h1>
+  <p class="lede">Fire &amp; Seed is a small online shop for things I make by hand. It is new and still growing, and more items will appear here as I make them.</p>
+  <p>For a custom woodworking piece, email me at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 </section>
+<section class="band maker">
+  ${seam(37)}
+  <h2>About me</h2>
+  <div class="maker-row">
+    <img src="/assets/photos/jesse-about.webp" width="480" height="682" alt="Jesse Jonesberg in a knit cap, smiling and holding out a hand-turned wooden pen">
+    <div>
+      <p>I love to create. I put a lot of care into everything I make by hand, and I make each thing to work for every kind of brain. I am passionate about making the world a better place, and helping others do the same, through training, therapy, the things I make and the ideas I share. I also play upright bass and guitar, work with wood, and love making things and collaborating with people.</p>
+      <p>To learn more about my training work, visit <a href="https://intrinsicchange.com/">Intrinsic Change</a>.</p>
+    </div>
+  </div>
+</section>
+</article>
 `,
 });
 
@@ -422,7 +445,6 @@ pages['/shelves/'] = page({
   script: '/shelves.js',
   schema: [crumbs(['Home', '/'], ['Shelves', '/shelves/'])],
   body: `
-${INK_DEFS}
 <h1 class="visually-hidden">Shelves</h1>
 <div class="shelves">${SHELVES.map(shelfBand).join('\n')}
 </div>
@@ -808,7 +830,7 @@ const llms = `# Fire & Seed
 - [Wide Margin privacy policy](${ORIGIN}/wide-margin/privacy/)
 - [Site privacy](${ORIGIN}/privacy/): what the site's sign-up forms collect
 - [Brainspotting pointers](${ORIGIN}/brainspotting-pointers/): the pointer, options, prices and questions
-- [Connect](${ORIGIN}/connect/): how to order
+- [About](${ORIGIN}/about/): the shop, the maker, and how to order
 `;
 
 // ---------------------------------------------------------------- write
@@ -836,6 +858,7 @@ fs.writeFileSync(path.join(DIST, '_redirects'), `# Netlify redirects
 /brainspotting-pointer         /brainspotting-pointers/  301
 /shop                          /brainspotting-pointers/  301
 /things                        /shelves/                 301
+/connect                       /about/                   301
 /wide-margin/help              /wide-margin/#help        301
 https://brainspottingpointers.com/*     ${ORIGIN}/brainspotting-pointers/  301!
 https://www.brainspottingpointers.com/* ${ORIGIN}/brainspotting-pointers/  301!
