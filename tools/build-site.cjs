@@ -471,7 +471,7 @@ const WM_NOT_YET = [
 // site-src/forms.js sends the form in place and shows the thank-you with the email typed; without scripts, the form posts to
 // a plain thank-you page.
 const trap = `<p class="trap" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>`;
-const notifyForm = `<form class="form" name="notify-me" method="POST" action="/wide-margin/notify-thanks/" data-netlify="true" netlify-honeypot="bot-field" data-thanks="Thank you. I will email you at {email} when the app is released.">
+const notifyForm = `<form class="form" name="notify-me" method="POST" action="/wide-margin/notify-thanks/" data-netlify="true" netlify-honeypot="bot-field" data-thanks="Thank you. Check your email at {email} for a short confirmation. I will email you again when the app is released.">
   <input type="hidden" name="form-name" value="notify-me">
   ${trap}
   <p class="field"><label for="nm-email">Email</label>
@@ -481,7 +481,7 @@ const notifyForm = `<form class="form" name="notify-me" method="POST" action="/w
     ${['Android', 'iPhone', 'E-ink tablet'].map(d => `<label class="check"><input type="checkbox" name="devices[]" value="${d}"> ${d}</label>`).join('\n    ')}
   </fieldset>
   <p><button class="button" type="submit">Notify me</button></p>
-  <p class="note">I keep your email only to tell you when the app is available, and then I delete it. <a href="/privacy/#notify-me">Privacy</a></p>
+  <p class="note">I keep your email only to confirm your sign-up and to tell you when the app is available, and then I delete it. <a href="/privacy/#notify-me">Privacy</a></p>
   <p class="form-done" role="status" tabindex="-1" hidden></p>
 </form>`;
 pages['/wide-margin/'] = page({
@@ -646,7 +646,7 @@ pages['/wide-margin/notify-thanks/'] = page({
   body: `
 <section class="band first">
   <h1>Thank you</h1>
-  <p>I will email you when the app is released.</p>
+  <p>Check your email for a short confirmation. I will email you again when the app is released.</p>
   <p><a href="/wide-margin/">Back to Wide Margin</a></p>
 </section>
 `,
@@ -681,9 +681,9 @@ pages['/privacy/'] = page({
   <h2>Notify me</h2>
   ${factRows([
     ['What I collect', 'Your email and the devices you chose.'],
-    ['Where it goes', 'The form is handled by Netlify and checked by Akismet. It is then sent to my email.'],
-    ['Why', 'To tell you when Wide Margin is available.'],
-    ['How long I keep it', 'Until I send that email. Then I delete it.'],
+    ['Where it goes', 'The form is handled by Netlify and checked by Akismet. It is then sent to my email. It is also kept in Brevo, the email service I use, to send the confirmation and the release email.'],
+    ['Why', 'To confirm your sign-up, and to tell you when Wide Margin is available.'],
+    ['How long I keep it', 'Until I send the release email. Then I delete it from Netlify, my email and Brevo.'],
   ])}
 </section>
 </article>

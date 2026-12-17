@@ -1,0 +1,16 @@
+// node tools/test-notify-function.mjs : checks the Notify me function with a pretend Brevo.
+import assert from 'node:assert';
+import { handler } from '../netlify/functions/submission-created.mjs';
+process.env.BREVO_API_KEY = 'test-key'; process.env.BREVO_LIST_ID = '8';
+const run = async (payload) => { const calls = []; const f = async (url, o) => { calls.push({ url, ...o, body: JSON.parse(o.body) }); return { ok: true, status: 201, text: async () => '' }; };
+  const r = await handler({ body: JSON.stringify({ payload }) }, {}, f); return { r, calls }; };
+let t = await run({ form_name: 'notify-me', data: { email: ' a@b.com ', 'devices[]': ['Android'] } });
+assert.equal(t.r.statusCode, 200); assert.equal(t.calls.length, 2);
+assert.equal(t.calls[0].url, 'https://api.brevo.com/v3/contacts'); assert.deepEqual(t.calls[0].body, { email: 'a@b.com', listIds: [8], updateEnabled: true });
+assert.equal(t.calls[0].headers['api-key'], 'test-key');
+assert.equal(t.calls[1].url, 'https://api.brevo.com/v3/smtp/email'); assert.equal(t.calls[1].body.to[0].email, 'a@b.com');
+assert.equal(t.calls[1].body.sender.email, 'jesse@intrinsicchange.com');
+t = await run({ form_name: 'tester-sign-up', data: { email: 'a@b.com' } }); assert.equal(t.calls.length, 0);
+t = await run({ form_name: 'notify-me', data: { email: 'a@b.com', 'bot-field': 'x' } }); assert.equal(t.calls.length, 0);
+t = await run({ form_name: 'notify-me', data: { email: 'nope' } }); assert.equal(t.calls.length, 0);
+console.log('notify function: 4 cases ok');
