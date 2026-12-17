@@ -595,14 +595,14 @@ const testerForm = `<form class="form" name="tester-sign-up" method="POST" actio
 pages['/wide-margin/testers/'] = page({
   url: '/wide-margin/testers/',
   title: 'Sign up to become a Wide Margin tester | Fire & Seed',
-  description: 'Test the Wide Margin planner app on your Android phone for 14 days. Free for testers.',
+  description: 'Test the Wide Margin planner app on your Android phone. Free for testers.',
   script: '/forms.js',
   body: `
 <article class="product app testers">
 <header class="product-head">
   <h1>Sign up to become a Wide Margin tester</h1>
   <p class="lede">Thank you for helping me test Wide Margin!</p>
-  <p class="note">Wide Margin is a planner. It is not therapy, treatment or medical advice.</p>
+  <p class="note fine">Wide Margin is a planner. It is not therapy, treatment or medical advice.</p>
 </header>
 <section class="band">
   <h2>Requirements</h2>
@@ -618,7 +618,7 @@ pages['/wide-margin/testers/'] = page({
   <ul class="plain">
     <li>You do not need to pay for the app. I will send you a code.</li>
     <li>Please use the app as often as you can. Daily use is best, but there is no requirement and no pressure.</li>
-    <li>Once you sign up, you stay a tester until the end of the testing period. Please stay in the test for at least 14 days.</li>
+    <li>Once you sign up, you stay a tester until the end of the testing period.</li>
     <li>Please send me feedback about bugs, glitches and ideas to make the app better. Use the speech bubble at the top of the app, or write me directly.</li>
     <li>Everything you add to the app, such as notes, to-dos and events, is private and stays on your phone, even during the test.</li>
   </ul>
