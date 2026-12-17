@@ -92,12 +92,16 @@ p { margin: 0 0 var(--space-4); max-width: var(--read); }
 h2:has(+ details) { margin-bottom: var(--space-5); }
 
 /* header */
-.top { max-width: var(--wide); margin: 0 auto; padding: var(--space-5) var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; }
+.top { max-width: var(--wide); margin: 0 auto; padding: var(--space-4) var(--gutter) var(--space-2); display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; }
 .brand { display: block; width: 210px; }
 .brand svg { width: 100%; height: auto; display: block; }
 .top nav { display: flex; gap: var(--space-5); font-size: var(--text-nav); }
 .top nav a { text-decoration: none; display: inline-flex; align-items: center; min-height: var(--tap); border-bottom: 1px solid transparent; }
 .top nav a:hover, .top nav a[aria-current="page"] { border-bottom-color: var(--silver); }
+/* the short stamped line under the top bar (Jesse, Dec 17 2026): not full width */
+.top-rule { width: min(420px, 60%); margin: 0 auto; }
+.top-rule svg { display: block; width: 100%; height: 14px; overflow: visible; }
+.top-rule path { fill: var(--muted); }
 
 main { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -106,13 +110,23 @@ main { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
 .seam path { fill: none; stroke: var(--silver); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* home */
-.hero { min-height: 62vh; display: grid; place-content: center; justify-items: center; text-align: center; padding: var(--space-6) 0 var(--space-7); }
+.hero { display: grid; justify-items: center; text-align: center; padding: var(--space-6) 0 var(--space-5); }
 .hero-mark { width: min(520px, 86vw); }
 .hero-mark svg { width: 100%; height: auto; display: block; }
-.motto { font-family: var(--f-head); font-style: italic; font-weight: var(--weight-italic); font-size: var(--text-h3); color: var(--muted); margin: var(--space-6) auto 0; }
+.motto { font-family: var(--f-head); font-style: italic; font-weight: var(--weight-italic); font-size: var(--text-h3); color: var(--muted); margin: var(--space-5) auto 0; }
+/* the intro line (Jesse, Dec 17 2026): a stamped box in a Fire & Seed ink under the mark, no title */
+.intro { position: relative; max-width: var(--read); margin: 0 auto var(--space-6); padding: var(--space-5) var(--space-6); text-align: center; color: var(--on-ink); }
+.intro-ink { position: absolute; inset: 0; background: var(--ink-sage); filter: url(#ink-box); }
+.intro-text { position: relative; font: var(--weight-head) var(--text-lede)/var(--leading) var(--f-head); }
+/* what is new: a small note under the intro, off the shelf */
+.news { text-align: center; max-width: var(--read); margin: 0 auto; }
+.news-label { font: var(--weight-strong) var(--text-label)/var(--leading) var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--flame); margin: 0 0 var(--space-item); }
+.news p { margin: 0 auto var(--space-2); }
+.news-label + p a { font-weight: var(--weight-strong); }
 
 .band { padding: var(--space-section) 0; max-width: var(--narrow); }
 .band.first { padding-top: var(--space-7); min-height: 50vh; }
+.band.first-tight { padding-top: var(--space-6); }
 .band.end { padding-bottom: var(--space-8); }
 
 .shelf { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-6); align-items: center; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-5); }
@@ -225,7 +239,7 @@ details p { padding: 0 0 var(--space-3); }
   .photos img:last-child { grid-column: 1 / -1; width: 70%; justify-self: center; }
   .maker-row { grid-template-columns: 1fr; }
   .maker-row img { width: 200px; }
-  .hero { min-height: 52vh; }
+  .intro { padding: var(--space-4) var(--space-5); }
   /* each row of a wide table becomes its own short block, with the column name before each line */
   .policy-page .grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .policy-page .grid, .policy-page .grid tbody, .policy-page .grid tr, .policy-page .grid th, .policy-page .grid td { display: block; width: auto; }
@@ -235,3 +249,6 @@ details p { padding: 0 0 var(--space-3); }
   .policy-page .grid td::before { content: attr(data-label) ': '; color: var(--sage); }
   .policy-page .facts th { width: 40%; }
 }
+
+/* the About page: closer sections (Jesse, Dec 17 2026: no big gaps) */
+.about .band { padding: var(--space-5) 0; }

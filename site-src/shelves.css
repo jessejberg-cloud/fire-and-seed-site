@@ -13,7 +13,12 @@
   --ink-brown: #5b3b24; --ink-brown-deep: #3c2616;
   --ink-red: #8f2a1d; --ink-red-deep: #66190f;
   --on-ink: #f1ebe1;
-    --plank-h: 20px;
+  --plank-h: 20px;
+  --board-h: 26px;
+  --space-ledge: 9rem;
+  --bracket-inset: 12%;
+  /* the shelf wood (Jesse, Dec 17 2026): a dark brown close to black */
+  --wood: #2a1d15; --wood-top: #4a3527; --wood-shadow: rgb(34 32 29 / .28);
   --shelf-row-h: 380px;
   /* slow and calm: a band fades in, then its books settle onto the plank */
   --motion-fade: 1.6s;
@@ -60,10 +65,11 @@ body:has(.shelves) { overflow-x: clip; }
 .tag-foot { color: var(--muted); }
 .shelf-row:has(a.item:hover) + .plank + .shelf-tags a { text-decoration-thickness: 2px; }
 
-/* the plank: a carved block, inked, with one gouge line along it */
-.plank { position: relative; display: block; height: var(--plank-h); }
-.plank-ink { position: absolute; inset: 0; filter: url(#ink-plank);
-  background: linear-gradient(to bottom, var(--ink-black) 0 30%, var(--band, var(--paper)) 30% 37%, var(--ink-black) 37%); }
+/* the shelf board: dark wood, nearly black (Jesse, Dec 17 2026), a lit top edge and a soft shadow under it */
+.plank { position: relative; display: block; height: var(--plank-h); filter: drop-shadow(0 var(--space-1) var(--space-1) var(--wood-shadow)); }
+.plank svg { display: block; width: 100%; height: 100%; }
+.wood-top { fill: var(--wood-top); }
+.wood-face { fill: var(--wood); }
 
 /* motion: only with the script (it adds .js-shelves) and only when motion is welcome */
 @media (prefers-reduced-motion: no-preference) {
@@ -75,30 +81,25 @@ body:has(.shelves) { overflow-x: clip; }
   .js-shelves .here .item { translate: 0 0; opacity: 1; }
 }
 
-/* ---- the home page preview: each shelf small, side by side ---- */
-.band.band-wide { max-width: var(--wide); }
-.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
-.mini { display: grid; gap: var(--space-item); text-decoration: none; padding: var(--space-4) 0; }
-.mini-row { display: flex; align-items: flex-end; gap: var(--space-2); min-height: calc(var(--shelf-row-h) * 0.4); padding: 0 var(--space-4); }
-.mini-item { display: block; }
-.mini-item svg { display: block; overflow: visible; }
-.mini .plank { margin-bottom: var(--space-3); }
-.mini-name { font-family: var(--f-head); font-weight: var(--weight-head); font-size: var(--text-h3); }
-.mini-items { color: var(--muted); font-size: var(--text-small); }
-.mini:hover .mini-name { text-decoration: underline; text-decoration-color: var(--silver); }
-
-/* the home page's Wide Margin item: the phone on its shelf beside its words and the tester button */
-.feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); align-items: end; margin-bottom: var(--space-6); }
-.feature-shelf { display: grid; gap: var(--space-item); text-decoration: none; padding: var(--space-4) 0; }
-.feature-item { display: flex; justify-content: center; }
-.feature-item svg { display: block; overflow: visible; }
-.feature .plank { margin-bottom: var(--space-3); }
-.feature-shelf:hover .mini-name { text-decoration: underline; text-decoration-color: var(--silver); }
-.feature-name { font: var(--weight-head) var(--text-h2)/var(--leading-head) var(--f-head); margin: 0 0 var(--space-3); }
-.feature-name a { text-decoration: none; }
-.feature-name a:hover { text-decoration: underline; text-decoration-color: var(--silver); }
-.feature-text .plain { margin-bottom: var(--space-4); }
-.minis-2 { grid-template-columns: repeat(2, 1fr); }
+/* ---- the home page's one shelf (Jesse, Dec 17 2026): one board all the way across, things stand on it ---- */
+.home-shelf { position: relative; padding: var(--space-7) 0 var(--space-8); }
+.ledge { display: flex; justify-content: center; align-items: flex-end; gap: var(--space-ledge); padding: 0 var(--space-5); }
+.ledge-item { position: relative; display: block; text-decoration: none; transform-origin: bottom center; transition: transform var(--motion-lift) ease; }
+.ledge-obj, .ledge-obj svg { display: block; overflow: visible; }
+.ledge-item:hover { transform: translateY(calc(-1 * var(--space-2))) rotate(-1.5deg); }
+/* the shelf name and the thing's title: under the board, shown only when picked */
+.ledge-label { position: absolute; left: 50%; top: calc(100% + var(--plank-h) + var(--space-4)); translate: -50% 0; width: max-content;
+  display: grid; justify-items: center; gap: var(--space-item); text-align: center; opacity: 0; transition: opacity var(--motion-lift) ease; }
+.ledge-shelf { font: var(--weight-head) var(--text-h3)/var(--leading-head) var(--f-head); }
+.ledge-title { color: var(--muted); font-size: var(--text-small); }
+.ledge-item:is(:hover, :focus-visible) .ledge-label, .home-shelf.picked .ledge-label { opacity: 1; }
+.ledge-item:hover { --lift: 1; }
+.ledge-item:hover .ledge-label { translate: -50% var(--space-2); }
+.home-shelf .plank { --plank-h: var(--board-h); height: var(--plank-h); }
+/* two iron brackets under the board, near its ends */
+.brackets { display: flex; justify-content: space-between; padding: 0 var(--bracket-inset); }
+.brackets span { display: block; width: var(--space-5); height: var(--space-6); background: var(--wood);
+  clip-path: polygon(0 0, 100% 0, 100% 18%, 22% 100%, 0 100%); }
 
 /* ---- Wide Margin product page ---- */
 /* long items with a bold first word as their marker (TOKEN-RULES rule 3) */
@@ -120,8 +121,8 @@ h2:has(+ .parts) { margin-bottom: var(--space-5); }
   :root { --shelf-row-h: 360px; }
   .shelf-band { min-height: 84svh; }
   .shelf-row { padding: 0 var(--space-3); }
-  .minis { grid-template-columns: 1fr; gap: var(--space-4); }
-  .feature { grid-template-columns: 1fr; gap: var(--space-4); }
+  :root { --space-ledge: var(--space-7); }
+  .home-shelf { padding-top: var(--space-6); }
   .shots { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 }
 
