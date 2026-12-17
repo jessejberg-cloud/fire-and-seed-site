@@ -26,7 +26,7 @@ const WM_PRICE = '4.99';
 const PLAY_URL = '';   // the Play listing link, once the app is public. Empty: plain words "On Google Play: coming soon."
 // One real Play screenshot inside the drawn phone on the shelf (Jesse, Dec 16 2026). Empty until Jesse uploads the Play
 // screenshots; then e.g. '/assets/wide-margin/shot-1.webp'. WM_SHOTS (below) holds the Wide Margin page's four.
-const WM_SHELF_SHOT = '';
+const WM_SHELF_SHOT = '/assets/wide-margin/dashboard.webp';
 const TESTERS = '/wide-margin/testers/';
 // Hidden from search (Jesse, Dec 16 2026: invite-only feel): noindex, and left out of sitemap.xml and llms.txt.
 const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/']);
@@ -438,7 +438,10 @@ const playBadge = () => PLAY_URL
   ? `<a class="play-badge" href="${PLAY_URL}"><img src="/assets/brand/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>`
   : '';
 // The four screenshot spots. Jesse's 8 Play screenshots go here (placement and captions: website project proposes, Jesse approves).
-const WM_SHOTS = [['', ''], ['', ''], ['', ''], ['', '']];   // [file, caption]
+const WM_SHOTS = [   // [file, caption]: Jesse's Play screenshots (Dec 17 2026), 540x960 WebP, no metadata
+  ['/assets/wide-margin/calendar.webp', 'Calendar'], ['/assets/wide-margin/todos.webp', 'To-dos'],
+  ['/assets/wide-margin/notebooks.webp', 'Notebooks'], ['/assets/wide-margin/notebook-page.webp', 'A notebook page'],
+];
 const WM_FAQ = [
   ['Is it a subscription?', `No. Wide Margin costs $${WM_PRICE}, paid once on Google Play. There is no subscription and there are no ads.`],
   ['Is it on iPhone?', 'Not yet. The iPhone version is in progress. Use Notify me to hear when it is out.'],
