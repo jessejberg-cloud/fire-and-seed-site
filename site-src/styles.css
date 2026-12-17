@@ -252,3 +252,4 @@ details p { padding: 0 0 var(--space-3); }
 
 /* the About page: closer sections (Jesse, Dec 17 2026: no big gaps) */
 .about .band { padding: var(--space-5) 0; }
+.about .maker-row { align-items: start; }

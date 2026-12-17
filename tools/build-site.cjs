@@ -426,7 +426,7 @@ pages['/about/'] = page({
   ${seam(37)}
   <h2>About me</h2>
   <div class="maker-row">
-    <img src="/assets/photos/jesse.webp" width="450" height="345" alt="Jesse Jonesberg, smiling">
+    <img src="/assets/photos/jesse-about.webp" width="480" height="682" alt="Jesse Jonesberg in a knit cap, smiling and holding out a hand-turned wooden pen">
     <div>
       <p>I love to create. I put a lot of care into everything I make by hand, and I make each thing to work for every kind of brain. I am passionate about making the world a better place, and helping others do the same, through training, therapy, the things I make and the ideas I share. I also play upright bass and guitar, work with wood, and love making things and collaborating with people.</p>
       <p>To learn more about my training work, visit <a href="https://intrinsicchange.com/">Intrinsic Change</a>.</p>
