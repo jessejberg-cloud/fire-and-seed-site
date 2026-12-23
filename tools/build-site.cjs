@@ -27,9 +27,15 @@ const PLAY_URL = '';   // the Play listing link, once the app is public. Empty: 
 // One real Play screenshot inside the drawn phone on the shelf (Jesse, Dec 16 2026). Empty until Jesse uploads the Play
 // screenshots; then e.g. '/assets/wide-margin/shot-1.webp'. WM_SHOTS (below) holds the Wide Margin page's four.
 const WM_SHELF_SHOT = '/assets/wide-margin/dashboard.webp';
+// The visual timer (Jesse, Dec 23 2026): a second app, coming soon. Its name and address are set only here.
+// No price is shown yet (Jesse, Dec 23 2026: no prices listed yet).
+// VT_NAME is the store name; VT_SHORT is used on the shelf and wherever space is tight.
+const VT_NAME = 'Wide Margin: Visual Timer';
+const VT_SHORT = 'Visual Timer';
+const VT_URL = '/visual-timer/';
 const TESTERS = '/wide-margin/testers/';
 // Hidden from search (Jesse, Dec 16 2026: invite-only feel): noindex, and left out of sitemap.xml and llms.txt.
-const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/']);
+const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/', '/visual-timer/notify-thanks/']);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -49,7 +55,7 @@ const NAV = [['/shelves/', 'Shelves'], ['/about/', 'About'], [TESTERS, 'Become a
 const STAMP_LINE = `<div class="top-rule" aria-hidden="true"><svg viewBox="0 0 420 14" preserveAspectRatio="none" focusable="false"><g filter="url(#ink-spine)">${mark.brush([[4, 8, 1.2], [40, 7, 3.4], [120, 7.6, 4.2], [210, 6.6, 4.6], [300, 7.4, 4], [380, 6.8, 3], [416, 7.4, 1]], 8)}</g></svg></div>`;
 
 function page({ url, title, description, body, schema = [], image = '/assets/og-image.jpg', script = '' }) {
-  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS));
+  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|visual-timer|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS));
   const nav = NAV.map(([href, label]) =>
     `<a href="${href}"${here(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const ld = schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
@@ -89,7 +95,7 @@ ${body}
 </main>
 <footer class="foot">
   ${seam(7, 160)}
-  <p><a href="/shelves/">Shelves</a> · <a href="/wide-margin/">Wide Margin</a> · <a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/about/">About</a></p>
+  <p><a href="/shelves/">Shelves</a> · <a href="/wide-margin/">Wide Margin</a> · <a href="${VT_URL}">${VT_SHORT}</a> · <a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/about/">About</a></p>
   <p><a href="/wide-margin/privacy/">Wide Margin privacy</a> · <a href="/privacy/">Site privacy</a> · <a href="/terms/">Shop terms</a></p>
   <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
   <p class="small">© ${YEAR} Fire &amp; Seed · Made by hand by ${MAKER}</p>
@@ -153,7 +159,8 @@ const FAQ = [
 // when the shelf is picked (hover, focus or a tap). Notes are drafts, not yet confirmed by Jesse.
 const ALL_SHELVES = [
   { id: 'tools', name: 'Tools', note: 'Apps I build and use myself.',
-    items: [{ title: 'Wide Margin', foot: `$${WM_PRICE}`, href: '/wide-margin/', kind: 'phone', ink: 'sage' }] },
+    items: [{ title: 'Wide Margin', foot: `$${WM_PRICE}`, href: '/wide-margin/', kind: 'phone', ink: 'sage' },
+      { title: VT_SHORT, foot: 'Coming soon', href: VT_URL, kind: 'timer', ink: 'teal' }] },
   { id: 'objects', name: 'Objects', note: 'Things I make by hand.',
     items: [{ title: 'Brainspotting pointers', foot: `From $${Math.min(...KITS.map(k => k.price))}`, href: '/brainspotting-pointers/', kind: 'pointer', ink: 'brown' }] },
   { id: 'paper', name: 'Paper', note: 'Guides, checklists and posters.', items: [] },
@@ -181,6 +188,13 @@ ${lines}`}
 <path class="o-paper" d="${P([[60, 13], [92, 12], [92, 16], [60, 17]])}"/>`;
   }, over: () => WM_SHELF_SHOT
     ? `<image href="${WM_SHELF_SHOT}" x="24" y="28" width="104" height="194" preserveAspectRatio="xMidYMid slice"/>` : '' },
+  // The visual timer (Jesse, Dec 23 2026): the same kind of phone, on its side, in the teal of the app's icon, with a real
+  // screen of the timer laid over the ink.
+  timer: { w: 236, h: 150, svg: () => `<path class="o-deep" d="${P([[62, 150], [176, 150], [166, 131], [72, 132]])}"/>
+<path class="o-body" d="${P([[5, 6], [118, 3], [231, 5], [232, 70], [230, 134], [118, 136], [4, 135], [6, 70]])}"/>
+<path class="o-paper" d="${P([[25, 18], [118, 16], [217, 17], [218, 70], [217, 122], [118, 123], [24, 122], [25, 70]])}"/>
+<path class="o-paper" d="${P([[12, 56], [16, 56], [16, 84], [12, 84]])}"/>`,
+    over: () => '<image href="/assets/visual-timer/shelf.webp" x="28" y="20" width="187" height="100" preserveAspectRatio="xMidYMid slice"/>' },
   // a Brainspotting pointer standing in a wooden block: turned handle, telescoping rod, a glass tip
   pointer: { w: 120, h: 380, svg: () => `<path class="o-body" d="${P([[16, 380], [106, 380], [100, 334], [22, 337]])}"/>
 <path class="o-paper" d="${P([[26, 352], [96, 350], [96, 353], [26, 355]])}"/>
@@ -279,6 +293,7 @@ pages['/'] = page({
   <h2 id="news-h" class="news-label">New</h2>
   <p><a href="/wide-margin/">Wide Margin</a>, a simple, visual day planner app. Testers wanted.</p>
   ${testerButton()}
+  <p class="news-next">Coming soon: <a href="${VT_URL}">${VT_SHORT}</a>, a simple way to see how much time is left.</p>
 </section>
 
 ${homeShelf()}
@@ -441,7 +456,7 @@ pages['/about/'] = page({
 pages['/shelves/'] = page({
   url: '/shelves/',
   title: 'Shelves | Fire & Seed',
-  description: 'Everything Fire & Seed makes, one shelf at a time: the Wide Margin app and hand-turned Brainspotting pointers.',
+  description: 'Everything Fire & Seed makes, one shelf at a time: the Wide Margin app, a visual timer app and hand-turned Brainspotting pointers.',
   script: '/shelves.js',
   schema: [crumbs(['Home', '/'], ['Shelves', '/shelves/'])],
   body: `
@@ -583,6 +598,104 @@ pages['/wide-margin/'] = page({
 `,
 });
 
+// ---------------------------------------------------------------- the visual timer (coming soon)
+// Same shape as the Wide Margin page. There is no tester sign-up yet, so the one action is Notify me.
+// Words: DRAFTS from the APPS project (Dec 23 2026), built from Jesse's approved Wide Margin words. Jesse approves them.
+const VT_SOON = 'On Google Play: coming soon.';
+const VT_SHOTS = [   // real screens of the app, 540x960 WebP
+  ['/assets/visual-timer/time-left.webp', 'Time left'], ['/assets/visual-timer/set.webp', 'Set a time'],
+  ['/assets/visual-timer/saved.webp', 'Saved timers'], ['/assets/visual-timer/dark.webp', 'Dark page'],
+];
+const VT_V1 = [
+  ['Time you can see.', 'A circle of color gets smaller as time passes. The minutes left are in the middle.'],
+  ['Set it with one finger.', 'Turn the circle to the time you want, up to 2 hours, and let go. It starts on its own.'],
+  ['Saved timers.', 'Keep the timers you use most, each with its own name, time and color. One tap starts it.'],
+  ['End bell.', 'Choose the tone, how long it rings and how gently it fades in, or record your own sound. It rings even when your Android phone is on silent.'],
+  ['Heads up sound.', 'If you want one, a sound plays 1, 2 or 5 minutes before the end.'],
+  ['Outside the app.', 'See the time left in a notification or on your home screen.'],
+];
+const VT_FAQ = [
+  ['Is it a subscription?', 'No. You pay once. There is no subscription and there are no ads.'],
+  ['Do I need it if I have Wide Margin?', 'No. The Wide Margin planner has a visual timer in it, at no extra cost. This app is for people who want only a timer.'],
+  ['When will it be out?', 'After the Wide Margin planner is released. Use Notify me to hear when it is ready.'],
+  ['Is it on iPhone?', 'Not yet. The iPhone version is in progress.'],
+  ['What leaves my phone?', 'There is no account, and the app does not send me anything. If you say a timer’s name out loud, the speech service on your phone may send the sound to its maker, often Google. A full privacy page will be here before the release.'],
+  ['Is it therapy?', 'No. It is a timer. It is not therapy, treatment or medical advice.'],
+];
+const vtNotifyButton = () => '<p><a class="button" href="#notify">Notify me</a></p>';
+const vtNotifyForm = `<form class="form" name="notify-timer" method="POST" action="/visual-timer/notify-thanks/" data-netlify="true" netlify-honeypot="bot-field" data-thanks="Thank you. Check your email at {email} for a short confirmation. I will email you again when the timer is released.">
+  <input type="hidden" name="form-name" value="notify-timer">
+  ${trap}
+  <p class="field"><label for="vt-email">Email</label>
+    <input id="vt-email" name="email" type="email" autocomplete="email" required></p>
+  <fieldset class="field">
+    <legend>Which devices would you like to hear about?</legend>
+    ${['Android', 'iPhone'].map(d => `<label class="check"><input type="checkbox" name="devices[]" value="${d}"> ${d}</label>`).join('\n    ')}
+  </fieldset>
+  <p><button class="button" type="submit">Notify me</button></p>
+  <p class="note">I keep your email only to confirm your sign-up and to tell you when the app is available, and then I delete it. <a href="/privacy/#notify-me">Privacy</a></p>
+  <p class="form-done" role="status" tabindex="-1" hidden></p>
+</form>`;
+pages[VT_URL] = page({
+  url: VT_URL,
+  title: `${VT_NAME} | Fire & Seed`,
+  description: `A simple visual timer app that shows how much time is left at a glance. No subscription, no ads, no account. Coming soon to Google Play.`,
+  script: '/forms.js',
+  schema: [
+    { '@context': 'https://schema.org', '@graph': [ORG, {
+      '@type': 'SoftwareApplication', '@id': `${ORIGIN}${VT_URL}#app`,
+      name: VT_NAME, operatingSystem: 'Android', applicationCategory: 'LifestyleApplication',
+      publisher: { '@id': `${ORIGIN}/#org` },
+    }] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: VT_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    crumbs(['Home', '/'], ['Shelves', '/shelves/'], [VT_SHORT, VT_URL]),
+  ],
+  body: `
+<article class="product app">
+<header class="product-head">
+  <h1>${esc(VT_NAME)}</h1>
+  <p class="lede">See how much time is left at a glance. Designed with ADHD in mind, for every kind of brain. Quick to learn and low pressure by design.</p>
+  <p class="price-line">${esc(VT_SOON)}</p>
+  ${vtNotifyButton()}
+</header>
+<section class="band band-wide" aria-label="Screenshots">
+  <div class="shots">${VT_SHOTS.map(([f, c]) => `<figure class="shot"><img src="${f}" width="540" height="960" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+</section>
+<section class="band" id="version-1">
+  ${seam(41)}
+  <h2>What will be in version 1.0</h2>
+  <ul class="parts">${VT_V1.map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ul>
+</section>
+<section class="band" id="faq">
+  ${seam(47)}
+  <h2>Questions</h2>
+  ${VT_FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+</section>
+<section class="band" id="notify">
+  ${seam(49)}
+  <h2>Notify me</h2>
+  <p>Notify me when the timer is released.</p>
+  ${vtNotifyForm}
+</section>
+<section class="band end">
+  <p>Looking for a planner too? See <a href="/wide-margin/">Wide Margin</a>.</p>
+  <p class="note">Questions: <a href="mailto:${EMAIL}?subject=${encodeURIComponent(VT_SHORT)}">${EMAIL}</a></p>
+</section>
+</article>
+`,
+});
+pages['/visual-timer/notify-thanks/'] = page({
+  url: '/visual-timer/notify-thanks/', title: 'Thank you | Fire & Seed', description: 'Thank you. You will hear when the timer is released.',
+  body: `
+<section class="band first">
+  <h1>Thank you</h1>
+  <p>Check your email for a short confirmation. I will email you again when the timer is released.</p>
+  <p><a href="${VT_URL}">Back to ${VT_SHORT}</a></p>
+</section>
+`,
+});
+
 // ---------------------------------------------------------------- the tester sign-up (Jesse, Dec 16 2026)
 // Hidden from search: noindex, and left out of sitemap.xml and llms.txt. Android only, United States, 18 or older.
 // Words: Jesse's Claude Chat summary (Dec 16 2026).
@@ -704,8 +817,8 @@ pages['/privacy/'] = page({
   ${factRows([
     ['What I collect', 'Your email and the devices you chose.'],
     ['Where it goes', 'The form is handled by Netlify and checked by Akismet. It is then sent to my email. It is also kept in Brevo, the email service I use, to send the confirmation and the release email.'],
-    ['Why', 'To confirm your sign-up, and to tell you when Wide Margin is available.'],
-    ['How long I keep it', 'Until I send the release email. Then I delete it from Netlify, my email and Brevo.'],
+    ['Why', 'To confirm your sign-up, and to tell you when the app you asked about is available.'],
+    ['How long I keep it', 'Until I send the release email for that app. Then I delete it from Netlify, my email and Brevo.'],
   ])}
 </section>
 </article>
@@ -824,9 +937,15 @@ const llms = `# Fire & Seed
 - An Android day planner app by Fire & Seed: calendar, to-dos, notebooks and bells in one simple, visual place. In testing now; public release coming soon.
 - $${WM_PRICE}, paid once on Google Play. No subscription, no ads, no account. Data stays on the phone; the app sends only an update check.
 - A planner, not therapy, treatment or a clinical tool.
+
+## ${VT_NAME}
+- A visual timer app for Android by Fire & Seed: a circle of color shows how much time is left. Coming soon, after Wide Margin.
+- Paid once. No subscription, no ads, no account.
+
 ## Pages
 - [Shelves](${ORIGIN}/shelves/): everything Fire & Seed makes, one shelf at a time
 - [Wide Margin](${ORIGIN}/wide-margin/): the app, its price and questions
+- [${VT_SHORT}](${ORIGIN}${VT_URL}): the timer app, coming soon
 - [Wide Margin privacy policy](${ORIGIN}/wide-margin/privacy/)
 - [Site privacy](${ORIGIN}/privacy/): what the site's sign-up forms collect
 - [Brainspotting pointers](${ORIGIN}/brainspotting-pointers/): the pointer, options, prices and questions

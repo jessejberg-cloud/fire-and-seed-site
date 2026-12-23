@@ -10,6 +10,7 @@
   /* block-print inks: the mark's black, brown and red, plus a sage ink */
   --ink-black: #22201d;
   --ink-sage: #4b5945; --ink-sage-deep: #333e2e;
+  --ink-teal: #356e70; --ink-teal-deep: #234b4d;   /* the visual timer's icon colour (Jesse, Dec 23 2026) */
   --ink-brown: #5b3b24; --ink-brown-deep: #3c2616;
   --ink-red: #8f2a1d; --ink-red-deep: #66190f;
   --on-ink: #f1ebe1;
@@ -58,12 +59,16 @@ body:has(.shelves) { overflow-x: clip; }
 .o-line { fill: var(--ink); opacity: .55; }
 .o-red { fill: var(--ink-red); }
 .ink-sage { --ink: var(--ink-sage); --ink-deep: var(--ink-sage-deep); }
+.ink-teal { --ink: var(--ink-teal); --ink-deep: var(--ink-teal-deep); }
 .ink-brown { --ink: var(--ink-brown); --ink-deep: var(--ink-brown-deep); }
 .shelf-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-7); padding: 0 var(--space-5); margin: var(--space-3) 0 0; max-width: none; }
 .tag { display: grid; gap: var(--space-item); width: var(--w); text-align: center; font-size: var(--text-small); line-height: var(--leading-head); }
 .tag a { font-weight: var(--weight-strong); }
 .tag-foot { color: var(--muted); }
 .shelf-row:has(a.item:hover) + .plank + .shelf-tags a { text-decoration-thickness: 2px; }
+
+.tag a { justify-content: center; }
+.news .news-next { margin-top: var(--space-5); }
 
 /* the shelf board: dark wood, nearly black (Jesse, Dec 17 2026), a lit top edge and a soft shadow under it */
 .plank { position: relative; display: block; height: var(--plank-h); filter: drop-shadow(0 var(--space-1) var(--space-1) var(--wood-shadow)); }
@@ -120,9 +125,18 @@ h2:has(+ .parts) { margin-bottom: var(--space-5); }
 @media (max-width: 640px) {
   :root { --shelf-row-h: 360px; }
   .shelf-band { min-height: 84svh; }
-  .shelf-row { padding: 0 var(--space-3); }
+  /* two things fit side by side on a phone, each over its own tag */
+  .shelf-row, .shelf-tags { padding: 0; gap: var(--space-4); }
+  .band-tools :is(.item, .tag) { width: calc(var(--w) * .8); }
   :root { --space-ledge: var(--space-7); }
   .home-shelf { padding-top: var(--space-6); }
+  /* three things on the board now: a little smaller and closer on a phone, so they stay on one shelf */
+  .ledge { gap: var(--space-4); padding: 0; }
+  .ledge-obj { zoom: .65; }
+  /* labels wrap under their own thing, below the brackets; the last one ends at the board's edge */
+  .ledge-label { width: min-content; min-width: 100%; top: calc(100% + var(--plank-h) + var(--space-6) + var(--space-2)); }
+  .ledge-item:last-child .ledge-label { left: auto; right: 0; translate: 0 0; justify-items: end; text-align: right; }
+  .ledge-item:last-child:hover .ledge-label { translate: 0 var(--space-2); }
   .shots { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 }
 
