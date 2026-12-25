@@ -35,7 +35,7 @@ const VT_SHORT = 'Visual Timer';
 const VT_URL = '/visual-timer/';
 const TESTERS = '/wide-margin/testers/';
 // Hidden from search (Jesse, Dec 16 2026: invite-only feel): noindex, and left out of sitemap.xml and llms.txt.
-const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/', '/visual-timer/notify-thanks/']);
+const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/']);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -599,9 +599,11 @@ pages['/wide-margin/'] = page({
 });
 
 // ---------------------------------------------------------------- the visual timer (coming soon)
-// Same shape as the Wide Margin page. There is no tester sign-up yet, so the one action is Notify me.
-// Words: DRAFTS from the APPS project (Dec 23 2026), built from Jesse's approved Wide Margin words. Jesse approves them.
+// Same shape as the Wide Margin page. No sign-up yet (Jesse, Dec 25 2026: no Brevo list yet, "Sign up coming soon" instead).
+// The notify-timer form and its email are ready in netlify/functions/submission-created.mjs for when the list exists.
+// Words: from the APPS project (Dec 23 2026), approved by Jesse Dec 25 2026.
 const VT_SOON = 'On Google Play: coming soon.';
+const VT_SIGNUP = 'Sign up coming soon.';
 const VT_SHOTS = [   // real screens of the app, 540x960 WebP
   ['/assets/visual-timer/time-left.webp', 'Time left'], ['/assets/visual-timer/set.webp', 'Set a time'],
   ['/assets/visual-timer/saved.webp', 'Saved timers'], ['/assets/visual-timer/dark.webp', 'Dark page'],
@@ -617,30 +619,15 @@ const VT_V1 = [
 const VT_FAQ = [
   ['Is it a subscription?', 'No. You pay once. There is no subscription and there are no ads.'],
   ['Do I need it if I have Wide Margin?', 'No. The Wide Margin planner has a visual timer in it, at no extra cost. This app is for people who want only a timer.'],
-  ['When will it be out?', 'After the Wide Margin planner is released. Use Notify me to hear when it is ready.'],
+  ['When will it be out?', 'After the Wide Margin planner is released. A sign-up to hear when it is ready is coming soon.'],
   ['Is it on iPhone?', 'Not yet. The iPhone version is in progress.'],
   ['What leaves my phone?', 'There is no account, and the app does not send me anything. If you say a timer’s name out loud, the speech service on your phone may send the sound to its maker, often Google. A full privacy page will be here before the release.'],
   ['Is it therapy?', 'No. It is a timer. It is not therapy, treatment or medical advice.'],
 ];
-const vtNotifyButton = () => '<p><a class="button" href="#notify">Notify me</a></p>';
-const vtNotifyForm = `<form class="form" name="notify-timer" method="POST" action="/visual-timer/notify-thanks/" data-netlify="true" netlify-honeypot="bot-field" data-thanks="Thank you. Check your email at {email} for a short confirmation. I will email you again when the timer is released.">
-  <input type="hidden" name="form-name" value="notify-timer">
-  ${trap}
-  <p class="field"><label for="vt-email">Email</label>
-    <input id="vt-email" name="email" type="email" autocomplete="email" required></p>
-  <fieldset class="field">
-    <legend>Which devices would you like to hear about?</legend>
-    ${['Android', 'iPhone'].map(d => `<label class="check"><input type="checkbox" name="devices[]" value="${d}"> ${d}</label>`).join('\n    ')}
-  </fieldset>
-  <p><button class="button" type="submit">Notify me</button></p>
-  <p class="note">I keep your email only to confirm your sign-up and to tell you when the app is available, and then I delete it. <a href="/privacy/#notify-me">Privacy</a></p>
-  <p class="form-done" role="status" tabindex="-1" hidden></p>
-</form>`;
 pages[VT_URL] = page({
   url: VT_URL,
   title: `${VT_NAME} | Fire & Seed`,
   description: `A simple visual timer app that shows how much time is left at a glance. No subscription, no ads, no account. Coming soon to Google Play.`,
-  script: '/forms.js',
   schema: [
     { '@context': 'https://schema.org', '@graph': [ORG, {
       '@type': 'SoftwareApplication', '@id': `${ORIGIN}${VT_URL}#app`,
@@ -657,7 +644,7 @@ pages[VT_URL] = page({
   <h1>${esc(VT_NAME)}</h1>
   <p class="lede">See how much time is left at a glance. Designed with ADHD in mind, for every kind of brain. Quick to learn and low pressure by design.</p>
   <p class="price-line">${esc(VT_SOON)}</p>
-  ${vtNotifyButton()}
+  <p class="price-line">${esc(VT_SIGNUP)}</p>
 </header>
 <section class="band band-wide" aria-label="Screenshots">
   <div class="shots">${VT_SHOTS.map(([f, c]) => `<figure class="shot"><img src="${f}" width="540" height="960" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
@@ -672,27 +659,11 @@ pages[VT_URL] = page({
   <h2>Questions</h2>
   ${VT_FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
 </section>
-<section class="band" id="notify">
-  ${seam(49)}
-  <h2>Notify me</h2>
-  <p>Notify me when the timer is released.</p>
-  ${vtNotifyForm}
-</section>
 <section class="band end">
   <p>Looking for a planner too? See <a href="/wide-margin/">Wide Margin</a>.</p>
   <p class="note">Questions: <a href="mailto:${EMAIL}?subject=${encodeURIComponent(VT_SHORT)}">${EMAIL}</a></p>
 </section>
 </article>
-`,
-});
-pages['/visual-timer/notify-thanks/'] = page({
-  url: '/visual-timer/notify-thanks/', title: 'Thank you | Fire & Seed', description: 'Thank you. You will hear when the timer is released.',
-  body: `
-<section class="band first">
-  <h1>Thank you</h1>
-  <p>Check your email for a short confirmation. I will email you again when the timer is released.</p>
-  <p><a href="${VT_URL}">Back to ${VT_SHORT}</a></p>
-</section>
 `,
 });
 
