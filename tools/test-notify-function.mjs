@@ -13,9 +13,14 @@ assert.equal(t.calls[1].body.sender.email, 'jesse@intrinsicchange.com');
 t = await run({ form_name: 'tester-sign-up', data: { email: 'a@b.com' } }); assert.equal(t.calls.length, 0);
 t = await run({ form_name: 'notify-me', data: { email: 'a@b.com', 'bot-field': 'x' } }); assert.equal(t.calls.length, 0);
 t = await run({ form_name: 'notify-me', data: { email: 'nope' } }); assert.equal(t.calls.length, 0);
+// The visual timer's form: its own list and its own words.
+process.env.BREVO_TIMER_LIST_ID = '9';
+t = await run({ form_name: 'notify-timer', data: { email: 'a@b.com' } });
+assert.deepEqual(t.calls[0].body.listIds, [9]); assert.equal(t.calls[1].body.subject, 'Visual Timer: you are on the list');
+assert.ok(!/Wide Margin/.test(t.calls[1].body.textContent + t.calls[1].body.htmlContent));
 // Netlify's real call shape: a callback as the third argument must never be used as fetch.
 let cb = false, n = 0; globalThis.fetch = async () => { n++; return { ok: true, status: 201, text: async () => '' }; };
 const r = await handler({ body: JSON.stringify({ payload: { form_name: 'notify-me', data: { email: 'a@b.com' } } }) }, {}, () => { cb = true; });
 assert.equal(n, 2);
 assert.equal(r.statusCode, 200); assert.equal(cb, false);
-console.log('notify function: 5 cases ok');
+console.log('notify function: 6 cases ok');
