@@ -17,7 +17,7 @@ site-src/shelves.css    the shelves, the home preview and the Wide Margin page (
 site-src/shelves.js     the shelves' slow fade and settle (nothing with reduced motion)
 site-src/styles.css     the look: warm greige, silver seam lines, Fraunces + Atkinson Hyperlegible, Alfa Slab One for the mark only
 site-src/assets/        photos, fonts (self-hosted), share image
-content/               the Wide Margin privacy policy's words (built into /wide-margin/privacy/)
+content/               the app privacy policies (built into /wide-margin/privacy/ and /visual-timer/privacy/)
 DECISIONS.md            facts, rules and the running log
 SEO-NOTES.md            who buys pointers, what they search for, and how the site answers it
 ```

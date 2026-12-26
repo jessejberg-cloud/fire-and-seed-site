@@ -33,6 +33,7 @@ const WM_SHELF_SHOT = '/assets/wide-margin/dashboard.webp';
 const VT_NAME = 'Wide Margin: Visual Timer';
 const VT_SHORT = 'Visual Timer';
 const VT_URL = '/visual-timer/';
+const VT_PRIVACY = '/visual-timer/privacy/';   // Google Play and the app open this address: never move it.
 const TESTERS = '/wide-margin/testers/';
 // Hidden from search (Jesse, Dec 16 2026: invite-only feel): noindex, and left out of sitemap.xml and llms.txt.
 const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/']);
@@ -96,7 +97,7 @@ ${body}
 <footer class="foot">
   ${seam(7, 160)}
   <p><a href="/shelves/">Shelves</a> · <a href="/wide-margin/">Wide Margin</a> · <a href="${VT_URL}">${VT_SHORT}</a> · <a href="/brainspotting-pointers/">Brainspotting pointers</a> · <a href="/about/">About</a></p>
-  <p><a href="/wide-margin/privacy/">Wide Margin privacy</a> · <a href="/privacy/">Site privacy</a> · <a href="/terms/">Shop terms</a></p>
+  <p><a href="/wide-margin/privacy/">Wide Margin privacy</a> · <a href="${VT_PRIVACY}">${VT_SHORT} privacy</a> · <a href="/privacy/">Site privacy</a> · <a href="/terms/">Shop terms</a></p>
   <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
   <p class="small">© ${YEAR} Fire &amp; Seed · Made by hand by ${MAKER}</p>
 </footer>
@@ -621,7 +622,7 @@ const VT_FAQ = [
   ['Do I need it if I have Wide Margin?', 'No. The Wide Margin planner has a visual timer in it, at no extra cost. This app is for people who want only a timer.'],
   ['When will it be out?', 'After the Wide Margin planner is released. A sign-up to hear when it is ready is coming soon.'],
   ['Is it on iPhone?', 'Not yet. The iPhone version is in progress.'],
-  ['What leaves my phone?', 'There is no account, and the app does not send me anything. If you say a timer’s name out loud, the speech service on your phone may send the sound to its maker, often Google. A full privacy page will be here before the release.'],
+  ['What leaves my phone?', 'There is no account, and the app does not send me anything. If you say a timer’s name out loud, the speech service on your phone may send the sound to its maker, often Google.', ['Read the', VT_PRIVACY, 'full privacy policy']],
   ['Is it therapy?', 'No. It is a timer. It is not therapy, treatment or medical advice.'],
 ];
 pages[VT_URL] = page({
@@ -635,7 +636,7 @@ pages[VT_URL] = page({
       publisher: { '@id': `${ORIGIN}/#org` },
     }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: VT_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      mainEntity: VT_FAQ.map(([q, a, more]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: more ? `${a} ${more[0]} ${more[2]}.` : a } })) },
     crumbs(['Home', '/'], ['Shelves', '/shelves/'], [VT_SHORT, VT_URL]),
   ],
   body: `
@@ -657,7 +658,7 @@ pages[VT_URL] = page({
 <section class="band" id="faq">
   ${seam(47)}
   <h2>Questions</h2>
-  ${VT_FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n  ')}
+  ${VT_FAQ.map(([q, a, more]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}${more ? ` ${esc(more[0])} <a href="${more[1]}">${esc(more[2])}</a>.` : ''}</p></details>`).join('\n  ')}
 </section>
 <section class="band end">
   <p>Looking for a planner too? See <a href="/wide-margin/">Wide Margin</a>.</p>
@@ -878,6 +879,16 @@ pages['/wide-margin/privacy/'] = page({
   body: `<article class="policy-page">\n${privacyBody(fs.readFileSync(path.join(ROOT, 'content', 'wide-margin-privacy.md'), 'utf8'))}</article>\n`,
 });
 
+// ---------------------------------------------------------------- Visual Timer privacy policy
+// Words from the APPS project (handoff of Dec 26 2026), in content/visual-timer-privacy.md.
+pages[VT_PRIVACY] = page({
+  url: VT_PRIVACY,
+  title: 'Visual Timer Privacy Policy | Fire & Seed',
+  description: 'What the Visual Timer app uses, when, why, and what leaves your phone.',
+  schema: [crumbs(['Home', '/'], [VT_SHORT, VT_URL], ['Visual Timer Privacy Policy', VT_PRIVACY])],
+  body: `<article class="policy-page">\n${privacyBody(fs.readFileSync(path.join(ROOT, 'content', 'visual-timer-privacy.md'), 'utf8'))}</article>\n`,
+});
+
 const notFound = page({
   url: '/404.html',
   title: 'Page not found | Fire & Seed',
@@ -918,6 +929,7 @@ const llms = `# Fire & Seed
 - [Wide Margin](${ORIGIN}/wide-margin/): the app, its price and questions
 - [${VT_SHORT}](${ORIGIN}${VT_URL}): the timer app, coming soon
 - [Wide Margin privacy policy](${ORIGIN}/wide-margin/privacy/)
+- [${VT_SHORT} privacy policy](${ORIGIN}${VT_PRIVACY})
 - [Site privacy](${ORIGIN}/privacy/): what the site's sign-up forms collect
 - [Brainspotting pointers](${ORIGIN}/brainspotting-pointers/): the pointer, options, prices and questions
 - [About](${ORIGIN}/about/): the shop, the maker, and how to order
