@@ -603,7 +603,7 @@ pages['/wide-margin/'] = page({
 // Same shape as the Wide Margin page. No sign-up yet (Jesse, Dec 25 2026: no Brevo list yet, "Sign up coming soon" instead).
 // The notify-timer form and its email are ready in netlify/functions/submission-created.mjs for when the list exists.
 // Words: from the APPS project (Dec 23 2026), approved by Jesse Dec 25 2026.
-const VT_SOON = 'On Google Play: coming soon.';
+const VT_SOON = 'On Google Play and the App Store: coming soon.';
 const VT_SIGNUP = 'Sign up coming soon.';
 const VT_SHOTS = [   // real screens of the app, 540x960 WebP
   ['/assets/visual-timer/time-left.webp', 'Time left'], ['/assets/visual-timer/set.webp', 'Set a time'],
@@ -620,9 +620,9 @@ const VT_V1 = [
 const VT_FAQ = [
   ['Is it a subscription?', 'No. You pay once. There is no subscription and there are no ads.'],
   ['Do I need it if I have Wide Margin?', 'No. The Wide Margin planner has a visual timer in it, at no extra cost. This app is for people who want only a timer.'],
-  ['When will it be out?', 'After the Wide Margin planner is released. A sign-up to hear when it is ready is coming soon.'],
-  ['Is it on iPhone?', 'Not yet. The iPhone version is in progress.'],
-  ['What leaves my phone?', 'There is no account, and the app does not send me anything. If you say a timer’s name out loud, the speech service on your phone may send the sound to its maker, often Google.', ['Read the', VT_PRIVACY, 'full privacy policy']],
+  ['When will it be out?', 'Soon. It is the first of my apps to go on sale. A sign-up to hear when it is ready is coming soon.'],
+  ['Is it on iPhone?', 'It is being made ready for Android and iPhone.'],
+  ['What leaves my phone?', 'There is no account, and the app does not send me anything. If you say a timer’s name out loud, the speech service on your phone may send the sound to its maker, often Google or Apple.', ['Read the', VT_PRIVACY, 'full privacy policy']],
   ['Is it therapy?', 'No. It is a timer. It is not therapy, treatment or medical advice.'],
 ];
 pages[VT_URL] = page({
@@ -643,7 +643,7 @@ pages[VT_URL] = page({
 <article class="product app">
 <header class="product-head">
   <h1>${esc(VT_NAME)}</h1>
-  <p class="lede">See how much time is left at a glance. Designed with ADHD in mind, for every kind of brain. Quick to learn and low pressure by design.</p>
+  <p class="lede">A simple way to see time. Built from ADHD principles, designed for everyone.</p>
   <p class="price-line">${esc(VT_SOON)}</p>
   <p class="price-line">${esc(VT_SIGNUP)}</p>
 </header>

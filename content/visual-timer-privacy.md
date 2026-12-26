@@ -18,33 +18,33 @@ Updated: December 26, 2026
 
 | What | When | Why | Leaves your phone |
 |---|---|---|---|
-| Mic, to say a name | You tap the mic beside a timer's name | Turn speech into text | Your phone's speech service may send the sound to its maker, often Google. We never receive or keep it |
+| Mic, to say a name | You tap the mic beside a timer's name | Turn speech into text | Your phone's speech service may send the sound to its maker, often Google or Apple. We never receive or keep it |
 | Mic, to record a sound | You record your own end sound | Ring with your sound | Not by Visual Timer. See Backup |
 | Alarms and notifications | You set a timer | Ring at the end and show the time left | No |
 
-To turn the mic or notifications off: phone Settings, Apps, Visual Timer, Permissions or Notifications.
+To turn the mic or notifications off: phone Settings, Apps, Visual Timer, Permissions or Notifications. On an iPhone: Settings, Apps, Visual Timer.
 
 ## Backup
 
 | | |
 |---|---|
-| Android backup | If backup is on in your phone, Android may copy your timers, settings and recorded sounds to your Google account |
-| Who holds it | Google. We cannot see it |
-| Turn off | Phone Settings, Google, Backup. Names vary by phone |
-| New phone | Android may also copy them when you move to a new phone |
+| Phone backup | If backup is on in your phone, Android may copy your timers, settings and recorded sounds to your Google account. On an iPhone, iCloud may copy them to your Apple account |
+| Who holds it | Google or Apple. We cannot see it |
+| Turn off | Android: phone Settings, Google, Backup. iPhone: Settings, your name, iCloud, iCloud Backup. Names vary by phone |
+| New phone | Your phone may also copy them when you move to a new phone |
 
 ## Payment
 
 | | |
 |---|---|
-| Who takes payment | Google Play, under Google's privacy policy |
+| Who takes payment | Google Play or Apple's App Store, under its own privacy policy |
 | Card details | We never see them |
-| What Google Play gives us | Order records: order number, item, price, tax and area |
+| What the store gives us | Order records: item, price, tax and area. Google Play also gives an order number |
 | Why | Accounting, tax and refunds |
 
 ## Crash reports
 
-The app sends us none. If you share usage and diagnostics with Google, Google may send us crash reports without your name.
+The app sends us none. If you share usage and diagnostics with Google or Apple, they may send us crash reports without your name.
 
 ## Safe keeping
 
@@ -56,9 +56,9 @@ Timers, settings and sounds are kept in the app's private storage on your phone.
 |---|---|---|
 | Saved timers | Until you delete them | Hold a timer, then Delete |
 | Settings and recorded sounds | Until you remove the app | Uninstall the app, or clear its storage in phone Settings |
-| Android backup | As Google keeps it | Turn backup off, or delete it in your Google account |
+| Phone backup | As Google or Apple keeps it | Turn backup off, or delete it in your Google or Apple account |
 | Emails to us | Until your question is answered | Ask us |
-| Order records | As long as tax law needs | Ask Google Play |
+| Order records | As long as tax law needs | Ask the store you bought it from |
 
 ## Children
 
@@ -74,7 +74,7 @@ We do not track you across apps or sites, so there is nothing to stop.
 
 ## Changes
 
-The date at the top changes when this page changes. Big changes are also named in the update notes on Google Play.
+The date at the top changes when this page changes. Big changes are also named in the update notes in the store.
 
 ## Contact
 
