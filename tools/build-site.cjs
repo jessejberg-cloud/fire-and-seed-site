@@ -348,9 +348,9 @@ pages['/brainspotting-pointers/'] = page({
 </header>
 
 <div class="photos">
-  <img src="/assets/photos/pointer-tip.webp" width="420" height="420" alt="A blue recycled glass tip on the end of a Brainspotting pointer">
-  <img src="/assets/photos/pointer-beads.webp" width="420" height="420" alt="A dark red hardwood pointer resting on a log, with glass beads in many colors around it">
-  <img src="/assets/photos/pointer-kit.webp" width="420" height="420" alt="An olive wood pointer kit: leather bag, cloth, glass tips in a pouch and a beeswax tin">
+  <img src="/assets/photos/pointer-tip-sq.webp" width="560" height="560" alt="A blue recycled glass tip on the end of a Brainspotting pointer">
+  <img src="/assets/photos/pointer-beads-sq.webp" width="560" height="560" alt="A dark red hardwood pointer resting on a log, with glass beads in many colors around it">
+  <img src="/assets/photos/pointer-kit-sq.webp" width="560" height="560" alt="An olive wood pointer kit: leather bag, cloth, glass tips in a pouch and a beeswax tin">
 </div>
 
 <section class="band">
