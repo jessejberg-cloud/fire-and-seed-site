@@ -628,11 +628,11 @@ const VT_FAQ = [
 pages[VT_URL] = page({
   url: VT_URL,
   title: `${VT_NAME} | Fire & Seed`,
-  description: `A simple visual timer app that shows how much time is left at a glance. No subscription, no ads, no account. Coming soon to Google Play.`,
+  description: `A simple visual timer app that shows how much time is left at a glance. No subscription, no ads, no account. Coming soon to Google Play and the App Store.`,
   schema: [
     { '@context': 'https://schema.org', '@graph': [ORG, {
       '@type': 'SoftwareApplication', '@id': `${ORIGIN}${VT_URL}#app`,
-      name: VT_NAME, operatingSystem: 'Android', applicationCategory: 'LifestyleApplication',
+      name: VT_NAME, operatingSystem: 'Android, iOS', applicationCategory: 'LifestyleApplication',
       publisher: { '@id': `${ORIGIN}/#org` },
     }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -921,7 +921,7 @@ const llms = `# Fire & Seed
 - A planner, not therapy, treatment or a clinical tool.
 
 ## ${VT_NAME}
-- A visual timer app for Android by Fire & Seed: a circle of color shows how much time is left. Coming soon, after Wide Margin.
+- A visual timer app for Android and iPhone by Fire & Seed: a circle of color shows how much time is left. Coming soon to Google Play and the App Store, the first of the apps to go on sale.
 - Paid once. No subscription, no ads, no account.
 
 ## Pages
