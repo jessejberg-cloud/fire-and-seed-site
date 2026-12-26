@@ -1,0 +1,81 @@
+# Visual Timer Privacy Policy
+
+Updated: December 26, 2026
+
+## At a glance
+
+| | |
+|---|---|
+| Made by | Fire and Seed ("we") |
+| Account | None |
+| Ads | None |
+| Tracking | None |
+| Data sold | Never |
+| Your timers and sounds live | On your phone |
+| We see | Nothing you set, name or record |
+
+## What the app uses
+
+| What | When | Why | Leaves your phone |
+|---|---|---|---|
+| Mic, to say a name | You tap the mic beside a timer's name | Turn speech into text | Your phone's speech service may send the sound to its maker, often Google. We never receive or keep it |
+| Mic, to record a sound | You record your own end sound | Ring with your sound | Not by Visual Timer. See Backup |
+| Alarms and notifications | You set a timer | Ring at the end and show the time left | No |
+
+To turn the mic or notifications off: phone Settings, Apps, Visual Timer, Permissions or Notifications.
+
+## Backup
+
+| | |
+|---|---|
+| Android backup | If backup is on in your phone, Android may copy your timers, settings and recorded sounds to your Google account |
+| Who holds it | Google. We cannot see it |
+| Turn off | Phone Settings, Google, Backup. Names vary by phone |
+| New phone | Android may also copy them when you move to a new phone |
+
+## Payment
+
+| | |
+|---|---|
+| Who takes payment | Google Play, under Google's privacy policy |
+| Card details | We never see them |
+| What Google Play gives us | Order records: order number, item, price, tax and area |
+| Why | Accounting, tax and refunds |
+
+## Crash reports
+
+The app sends us none. If you share usage and diagnostics with Google, Google may send us crash reports without your name.
+
+## Safe keeping
+
+Timers, settings and sounds are kept in the app's private storage on your phone. Other apps cannot read it. The app has no server.
+
+## Keep and delete
+
+| What | Kept | Delete it |
+|---|---|---|
+| Saved timers | Until you delete them | Hold a timer, then Delete |
+| Settings and recorded sounds | Until you remove the app | Uninstall the app, or clear its storage in phone Settings |
+| Android backup | As Google keeps it | Turn backup off, or delete it in your Google account |
+| Emails to us | Until your question is answered | Ask us |
+| Order records | As long as tax law needs | Ask Google Play |
+
+## Children
+
+Made for adults, 18 and over. Not made for children under 13. If we learn a child sent us information, we delete it.
+
+## Health data
+
+We do not collect, share or sell consumer health data, as Washington and Nevada law define it.
+
+## Do Not Track
+
+We do not track you across apps or sites, so there is nothing to stop.
+
+## Changes
+
+The date at the top changes when this page changes. Big changes are also named in the update notes on Google Play.
+
+## Contact
+
+Fire and Seed, jesse@intrinsicchange.com
