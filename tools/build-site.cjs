@@ -401,7 +401,7 @@ ${ready}
   ${seam(23)}
   <h2>Who makes them</h2>
   <div class="maker-row">
-    <img src="/assets/photos/jesse.webp" width="450" height="345" alt="Jesse Jonesberg, smiling">
+    <img src="/assets/photos/jesse-about.webp" width="480" height="682" alt="Jesse Jonesberg in a knit cap, smiling and holding out a hand-turned wooden pen">
     <p>I am ${MAKER}, a therapist and Brainspotting practitioner. I use a pointer in my own sessions, and I wanted one that felt grounded and personal. Every pointer here comes off my own lathe.</p>
   </div>
 </section>
