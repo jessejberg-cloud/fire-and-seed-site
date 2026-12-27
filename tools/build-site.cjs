@@ -53,8 +53,6 @@ function seam(seed, w = 220) {
 // Brief (Dec 4 2026): four flat pages. Jesse, Dec 17 2026: the menu is Shelves · About · Become a tester; Connect folds
 // into About (/connect/ redirects there), and the tester sign-up is the site's main job for now.
 const NAV = [['/shelves/', 'Shelves'], ['/about/', 'About'], [TESTERS, 'Become a tester']];
-// A short stamped line under the top bar (Jesse, Dec 17 2026): sets the top bar apart from the big mark. Not full width.
-const STAMP_LINE = `<div class="top-rule" aria-hidden="true"><svg viewBox="0 0 420 14" preserveAspectRatio="none" focusable="false"><g filter="url(#ink-spine)">${mark.brush([[4, 8, 1.2], [40, 7, 3.4], [120, 7.6, 4.2], [210, 6.6, 4.6], [300, 7.4, 4], [380, 6.8, 3], [416, 7.4, 1]], 8)}</g></svg></div>`;
 
 function page({ url, title, description, body, schema = [], image = '/assets/og-image.jpg', script = '' }) {
   const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|visual-timer|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS) && !url.startsWith(VT_TESTERS));
@@ -91,7 +89,6 @@ ${ld}
   <nav aria-label="Main">${nav}</nav>
 </header>
 ${INK_DEFS}
-${STAMP_LINE}
 <main id="main">
 ${body}
 </main>
