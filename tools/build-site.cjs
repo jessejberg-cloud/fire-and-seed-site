@@ -35,8 +35,9 @@ const VT_SHORT = 'Visual Timer';
 const VT_URL = '/visual-timer/';
 const VT_PRIVACY = '/visual-timer/privacy/';   // Google Play and the app open this address: never move it.
 const TESTERS = '/wide-margin/testers/';
+const VT_TESTERS = '/visual-timer/testers/';
 // Hidden from search (Jesse, Dec 16 2026: invite-only feel): noindex, and left out of sitemap.xml and llms.txt.
-const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/']);
+const NOINDEX = new Set([TESTERS, '/wide-margin/testers/thanks/', '/wide-margin/notify-thanks/', VT_TESTERS, `${VT_TESTERS}thanks/`]);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -56,7 +57,7 @@ const NAV = [['/shelves/', 'Shelves'], ['/about/', 'About'], [TESTERS, 'Become a
 const STAMP_LINE = `<div class="top-rule" aria-hidden="true"><svg viewBox="0 0 420 14" preserveAspectRatio="none" focusable="false"><g filter="url(#ink-spine)">${mark.brush([[4, 8, 1.2], [40, 7, 3.4], [120, 7.6, 4.2], [210, 6.6, 4.6], [300, 7.4, 4], [380, 6.8, 3], [416, 7.4, 1]], 8)}</g></svg></div>`;
 
 function page({ url, title, description, body, schema = [], image = '/assets/og-image.jpg', script = '' }) {
-  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|visual-timer|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS));
+  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|visual-timer|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS) && !url.startsWith(VT_TESTERS));
   const nav = NAV.map(([href, label]) =>
     `<a href="${href}"${here(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const ld = schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
@@ -266,7 +267,7 @@ const homeShelf = () => `<section class="home-shelf" aria-labelledby="shelf-h" d
   <span class="brackets" aria-hidden="true"><span></span><span></span></span>
 </section>`;
 const WM_PRICE_LINE = `$${WM_PRICE} once. On Google Play: coming soon.`;
-const testerButton = () => `<p><a class="button" href="${TESTERS}">Sign up to become a tester</a></p>`;
+const testerButton = (href = TESTERS) => `<p><a class="button" href="${href}">Sign up to become a tester</a></p>`;
 // The approved intro line (Jesse, Dec 17 2026, "yes"), in a stamped box under the mark, with no title.
 const INTRO = 'A small, growing shop of things I make by hand. Simple, well made and easy to use, for every kind of brain.';
 
@@ -600,11 +601,10 @@ pages['/wide-margin/'] = page({
 });
 
 // ---------------------------------------------------------------- the visual timer (coming soon)
-// Same shape as the Wide Margin page. No sign-up yet (Jesse, Dec 25 2026: no Brevo list yet, "Sign up coming soon" instead).
+// Same shape as the Wide Margin page. The one action is the tester sign-up (Dec 27 2026); no Notify me yet (no Brevo list).
 // The notify-timer form and its email are ready in netlify/functions/submission-created.mjs for when the list exists.
 // Words: from the APPS project (Dec 23 2026), approved by Jesse Dec 25 2026.
 const VT_SOON = 'On Google Play and the App Store: coming soon.';
-const VT_SIGNUP = 'Sign up coming soon.';
 const VT_SHOTS = [   // real screens of the app, 540x960 WebP
   ['/assets/visual-timer/time-left.webp', 'Time left'], ['/assets/visual-timer/set.webp', 'Set a time'],
   ['/assets/visual-timer/saved.webp', 'Saved timers'], ['/assets/visual-timer/dark.webp', 'Dark page'],
@@ -645,7 +645,7 @@ pages[VT_URL] = page({
   <h1>${esc(VT_NAME)}</h1>
   <p class="lede">A simple way to see time. Built from ADHD principles, designed for everyone.</p>
   <p class="price-line">${esc(VT_SOON)}</p>
-  <p class="price-line">${esc(VT_SIGNUP)}</p>
+  ${testerButton(VT_TESTERS)}
 </header>
 <section class="band band-wide" aria-label="Screenshots">
   <div class="shots">${VT_SHOTS.map(([f, c]) => `<figure class="shot"><img src="${f}" width="540" height="960" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
@@ -759,6 +759,77 @@ pages['/wide-margin/notify-thanks/'] = page({
 `,
 });
 
+// ---------------------------------------------------------------- the Visual Timer tester sign-up (Jesse, Dec 27 2026)
+// Same pattern as the Wide Margin one, for Android (Google Play closed test, paid app, so a code) and iPhone (TestFlight, free).
+const timerTesterForm = `<form class="form" name="timer-tester-sign-up" method="POST" action="${VT_TESTERS}thanks/" data-netlify="true" netlify-honeypot="bot-field" data-thanks="Thank you. Within a few days, I will email you at {email} with a link and a short guide to getting set up as a tester. The email will come from ${EMAIL}.">
+  <input type="hidden" name="form-name" value="timer-tester-sign-up">
+  ${trap}
+  <p class="field"><label for="v-name">Name</label>
+    <input id="v-name" name="name" type="text" autocomplete="name" required></p>
+  <fieldset class="field">
+    <legend>Which phone do you have?</legend>
+    <span class="row"><label class="check"><input type="radio" name="phone" value="Android" required> Android</label>
+    <label class="check"><input type="radio" name="phone" value="iPhone"> iPhone</label></span>
+  </fieldset>
+  <p class="field"><label for="v-email">Email</label>
+    <span class="hint" id="v-email-hint">On Android, open the Play Store app and tap your picture at the top right. Use the email shown there. On iPhone, any email you check is fine.</span>
+    <input id="v-email" name="email" type="email" autocomplete="email" aria-describedby="v-email-hint" required></p>
+  <p class="field"><label for="v-use">What do you think you will use it for most? ${opt}</label>
+    <input id="v-use" name="use" type="text"></p>
+  <p class="field"><label class="check"><input type="checkbox" name="age-18" value="Yes" required> I am 18 or older.</label></p>
+  <p><button class="button" type="submit">Send</button></p>
+  <p class="note">I use what you send only for the test, and I will delete it when the test ends. <a href="/privacy/#tester-sign-up">Privacy</a></p>
+  <p class="form-done" role="status" tabindex="-1" hidden></p>
+</form>`;
+pages[VT_TESTERS] = page({
+  url: VT_TESTERS,
+  title: `Sign up to become a ${VT_SHORT} tester | Fire & Seed`,
+  description: `Test the ${VT_SHORT} app on your Android phone or iPhone. Free for testers.`,
+  script: '/forms.js',
+  body: `
+<article class="product app testers">
+<header class="product-head">
+  <h1>Sign up to become a ${VT_SHORT} tester</h1>
+  <p class="lede">Thank you for helping me test ${VT_SHORT}!</p>
+  <p class="note fine">${VT_SHORT} is a timer. It is not therapy, treatment or medical advice.</p>
+</header>
+<section class="band">
+  <h2>Requirements</h2>
+  <ul class="plain">
+    <li>Android: a phone with the Google Play Store and a Google account.</li>
+    <li>iPhone: Apple’s free TestFlight app. My email will have the link.</li>
+    <li>You must be 18 or older.</li>
+    <li>The test is for my friends and family in the United States.</li>
+  </ul>
+</section>
+<section class="band">
+  <h2>Other important information</h2>
+  <ul class="plain">
+    <li>You do not need to pay for the app. On Android, I will send you a code. On iPhone, the test is free.</li>
+    <li>Please use the app as often as you can. Daily use is best, but there is no requirement and no pressure.</li>
+    <li>Once you sign up, you stay a tester until the end of the testing period.</li>
+    <li>Please email me about bugs, glitches and ideas to make the app better.</li>
+    <li>There is no account, and the app does not send me anything. <a href="${VT_PRIVACY}">Read the full privacy policy</a>.</li>
+  </ul>
+</section>
+<section class="band end" id="sign-up">
+  ${seam(71)}
+  ${timerTesterForm}
+</section>
+</article>
+`,
+});
+pages[`${VT_TESTERS}thanks/`] = page({
+  url: `${VT_TESTERS}thanks/`, title: 'Thank you | Fire & Seed', description: `Thank you for signing up to test ${VT_SHORT}.`,
+  body: `
+<section class="band first">
+  <h1>Thank you</h1>
+  <p>Within a few days, I will email you with a link and a short guide to getting set up as a tester. The email will come from ${EMAIL}.</p>
+  <p><a href="${VT_URL}">Back to ${VT_SHORT}</a></p>
+</section>
+`,
+});
+
 // ---------------------------------------------------------------- site privacy: the two sign-up forms (Jesse, Dec 16 2026)
 // The app's own privacy page (/wide-margin/privacy/) stays about the app and word for word with the apps repo copy.
 const factRows = rows => `<table class="facts"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
@@ -770,15 +841,15 @@ pages['/privacy/'] = page({
   body: `
 <article class="policy-page">
 <header class="policy-head"><h1>Privacy</h1>
-  <p class="note">For the Wide Margin app itself, see the <a href="/wide-margin/privacy/">Wide Margin privacy policy</a>.</p></header>
+  <p class="note">For the Wide Margin app itself, see the <a href="/wide-margin/privacy/">Wide Margin privacy policy</a>. For the timer, see the <a href="${VT_PRIVACY}">${VT_SHORT} privacy policy</a>.</p></header>
 <section class="band policy" id="tester-sign-up">
   ${seam(73)}
   <h2>Tester sign-up</h2>
   ${factRows([
     ['What I collect', 'Your name, your email, and any answers you choose to give on the sign-up form.'],
-    ['Why', 'To add you to the Google Play tester list, send you the link, your code and a short guide, and learn what testers need.'],
-    ['Where it goes', 'The form is handled by Netlify, the company that hosts this site, and checked by Akismet, the spam filter Netlify uses. It is then sent to my email. Your email is added to the Wide Margin tester list on Google Play.'],
-    ['How long I keep it', 'Until the public release of Wide Margin. Then I delete it. Google Play keeps its own records under Google’s privacy policy.'],
+    ['Why', 'To add you to the tester list for the app you chose, send you the link, a code if you need one and a short guide, and learn what testers need.'],
+    ['Where it goes', 'The form is handled by Netlify, the company that hosts this site, and checked by Akismet, the spam filter Netlify uses. It is then sent to my email. Your email is added to the app’s tester list on Google Play, or in Apple’s TestFlight for iPhone.'],
+    ['How long I keep it', 'Until the public release of the app you tested. Then I delete it. Google and Apple keep their own records under their privacy policies.'],
   ])}
   <p class="note">I do not sell or share it.</p>
   <p class="note">To have it deleted sooner, email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
