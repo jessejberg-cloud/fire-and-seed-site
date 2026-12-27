@@ -348,9 +348,9 @@ pages['/brainspotting-pointers/'] = page({
 </header>
 
 <div class="photos">
-  <img src="/assets/photos/pointer-tip.webp" width="420" height="420" alt="A blue recycled glass tip on the end of a Brainspotting pointer">
-  <img src="/assets/photos/pointer-beads.webp" width="420" height="420" alt="A dark red hardwood pointer resting on a log, with glass beads in many colors around it">
-  <img src="/assets/photos/pointer-kit.webp" width="420" height="420" alt="An olive wood pointer kit: leather bag, cloth, glass tips in a pouch and a beeswax tin">
+  <img src="/assets/photos/pointer-tip-sq.webp" width="560" height="560" alt="A blue recycled glass tip on the end of a Brainspotting pointer">
+  <img src="/assets/photos/pointer-beads-sq.webp" width="560" height="560" alt="A dark red hardwood pointer resting on a log, with glass beads in many colors around it">
+  <img src="/assets/photos/pointer-kit-sq.webp" width="560" height="560" alt="An olive wood pointer kit: leather bag, cloth, glass tips in a pouch and a beeswax tin">
 </div>
 
 <section class="band">
@@ -401,7 +401,7 @@ ${ready}
   ${seam(23)}
   <h2>Who makes them</h2>
   <div class="maker-row">
-    <img src="/assets/photos/jesse.webp" width="450" height="345" alt="Jesse Jonesberg, smiling">
+    <img src="/assets/photos/jesse-about.webp" width="480" height="682" alt="Jesse Jonesberg in a knit cap, smiling and holding out a hand-turned wooden pen">
     <p>I am ${MAKER}, a therapist and Brainspotting practitioner. I use a pointer in my own sessions, and I wanted one that felt grounded and personal. Every pointer here comes off my own lathe.</p>
   </div>
 </section>
