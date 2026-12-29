@@ -34,7 +34,7 @@ Words with a ° are in Words, at the end.
 | Update check | The app opens, or you tap Check for an update | Get fixes | Yes, to Expo° |
 | Feedback (test version only) | You tap Feedback | Write to us; the app version and phone model are filled in | Only if you press Send in your own email or text app |
 
-Calendar, mic, camera, notifications: turn off in phone Settings, Apps, Wide Margin, Permissions°. On iPhone: Settings, Wide Margin.
+Calendar, mic, camera, notifications: turn off in phone Settings, Apps, Wide Margin, Permissions°. On iPhone: Settings, Apps, Wide Margin.
 Alarms°: phone Settings, Apps, Wide Margin, Alarms and reminders.
 Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordings.
 
