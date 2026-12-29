@@ -74,3 +74,5 @@
 | 2026-12-29 | PUBLISHED: PR #19 (7-day refund lines) squash-merged to main f562bae. |
 | 2026-12-29 | Handmade items ship 3 days after they are made (Jesse: "Handmade I ship 3 days after made"), replacing "the day after payment" on /terms/ and in two places on /brainspotting-pointers/. Payment before shipping is kept. US only (Jesse: "Only us."). The last draft notes are off /terms/. |
 | 2026-12-29 | PUBLISHED: Jesse "Approved for 1" (21:16Z) for /mi-path/privacy/ and /ceu-tracker/privacy/; "Updated" is December 29, 2026. |
+| 2026-12-29 | PUBLISHED: PR #21 (3-day shipping, US only) squash-merged to main 64b8af9. |
+| 2026-12-29 | DRAFT, not live: shipping reworded from Jesse's correction ("I ship as soon as I can longest is 3 days after it is made and paid for. Some are custom some are already made."): /terms/ and two places on /brainspotting-pointers/. Waits for his OK on the lines. Goes with it: Wide Margin privacy iPhone path is now "Settings, Apps, Wide Margin" (Jesse: "Yes if that's your rec"). |

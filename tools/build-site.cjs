@@ -139,7 +139,7 @@ const FAQ = [
   ['How do I order?',
     `Email me at ${EMAIL}. Tell me the wood and the tip colors you like, or tell me what you are not sure about. We talk it through until the plan feels right to you.`],
   ['How do I pay?',
-    'By Venmo or PayPal. For a custom order, half is paid as a deposit before I start, and the balance is paid when your pointer is finished. Once the balance is paid, it ships 3 days after it is made.'],
+    'By Venmo or PayPal. For a custom order, half is paid as a deposit before I start, and the balance is paid when your pointer is finished. I ship as soon as I can, at most 3 days after your pointer is made and paid for.'],
   ['Are shipping and tax included?',
     'Yes. The price you see is the price you pay.'],
   ['How long does a custom pointer take?',
@@ -391,7 +391,7 @@ ${ready}
     <li><b>Email me.</b> Tell me the wood and colors you like, or what you are unsure about.</li>
     <li><b>We settle the details.</b> We talk it through until the plan feels right to you.</li>
     <li><b>I turn your pointer.</b> Half is paid as a deposit before I start.</li>
-    <li><b>It ships.</b> You pay the balance by Venmo or PayPal, and it ships 3 days after it is made.</li>
+    <li><b>It ships.</b> You pay the balance by Venmo or PayPal. I ship it as soon as I can, at most 3 days after it is made and paid for.</li>
   </ol>
 </section>
 
@@ -878,8 +878,8 @@ pages['/terms/'] = page({
   ${seam(59)}
   <h2>Handmade items</h2>
   <ul class="plain">
-    <li>Each item is made by hand, to order.</li>
-    <li>Shipping is included in the price. Once payment is complete, items ship 3 days after they are made. I ship only within the United States.</li>
+    <li>Each item is made by hand. Some are custom, made to order. Some are already made.</li>
+    <li>Shipping is included in the price. I ship as soon as I can, at most 3 days after an item is made and paid for. I ship only within the United States.</li>
     <li>No returns for a change of mind.</li>
     <li>If there is a problem with your item, email me. I will fix it or send a new one.</li>
   </ul>
