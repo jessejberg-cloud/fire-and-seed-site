@@ -139,7 +139,7 @@ const FAQ = [
   ['How do I order?',
     `Email me at ${EMAIL}. Tell me the wood and the tip colors you like, or tell me what you are not sure about. We talk it through until the plan feels right to you.`],
   ['How do I pay?',
-    'By Venmo or PayPal. For a custom order, half is paid as a deposit before I start, and the balance is paid when your pointer is finished. It ships the day after the balance is paid.'],
+    'By Venmo or PayPal. For a custom order, half is paid as a deposit before I start, and the balance is paid when your pointer is finished. Once the balance is paid, it ships 3 days after it is made.'],
   ['Are shipping and tax included?',
     'Yes. The price you see is the price you pay.'],
   ['How long does a custom pointer take?',
@@ -391,7 +391,7 @@ ${ready}
     <li><b>Email me.</b> Tell me the wood and colors you like, or what you are unsure about.</li>
     <li><b>We settle the details.</b> We talk it through until the plan feels right to you.</li>
     <li><b>I turn your pointer.</b> Half is paid as a deposit before I start.</li>
-    <li><b>It ships.</b> You pay the balance by Venmo or PayPal, and it ships the next day.</li>
+    <li><b>It ships.</b> You pay the balance by Venmo or PayPal, and it ships 3 days after it is made.</li>
   </ol>
 </section>
 
@@ -880,7 +880,7 @@ pages['/terms/'] = page({
   <p>[Draft for Jesse to review.]</p>
   <ul class="plain">
     <li>Each item is made by hand, to order.</li>
-    <li>Shipping is included in the price. Items ship the day after payment is complete. [Where I ship and how long it takes. Jesse writes.]</li>
+    <li>Shipping is included in the price. Once payment is complete, items ship 3 days after they are made. [Where I ship. Jesse writes.]</li>
     <li>No returns for a change of mind.</li>
     <li>If there is a problem with your item, email me. I will fix it or send a new one.</li>
   </ul>
