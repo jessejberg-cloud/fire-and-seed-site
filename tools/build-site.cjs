@@ -55,7 +55,7 @@ function seam(seed, w = 220) {
 const NAV = [['/shelves/', 'Shelves'], ['/about/', 'About'], [TESTERS, 'Become a tester']];
 
 function page({ url, title, description, body, schema = [], image = '/assets/og-image.jpg', script = '' }) {
-  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|visual-timer|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS) && !url.startsWith(VT_TESTERS));
+  const here = href => url === href || (href === '/shelves/' && /^\/(wide-margin|visual-timer|mi-path|ceu-tracker|brainspotting-pointers)\//.test(url) && !url.startsWith(TESTERS) && !url.startsWith(VT_TESTERS));
   const nav = NAV.map(([href, label]) =>
     `<a href="${href}"${here(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const ld = schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
@@ -917,7 +917,8 @@ pages['/terms/'] = page({
 // The same text is kept in the apps repo at plans/privacy-page.md; change both together.
 function privacyBody(md) {
   const inline = t => esc(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>')
-    .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>');
+    .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
   const lines = md.split(/\r?\n/);
   let out = '', i = 0, open = false, n = 0;
@@ -925,8 +926,11 @@ function privacyBody(md) {
   while (i < lines.length) {
     const l = lines[i];
     if (/^# /.test(l)) { out += `<header class="policy-head"><h1>${inline(l.slice(2))}</h1>`; i++;
-      while (i < lines.length && !/^## /.test(lines[i])) { if (lines[i].trim()) out += `<p class="note">${inline(lines[i])}</p>`; i++; }
-      out += '</header>\n'; continue; }
+      while (i < lines.length && !/^(## |\|)/.test(lines[i])) { if (lines[i].trim()) out += `<p class="note">${inline(lines[i])}</p>`; i++; }
+      out += '</header>\n';
+      // a short policy with no section headings (MI Path, CEU Tracker): its table and lines share one section
+      if (/^\|/.test(lines[i] || '')) { out += `<section class="band policy">\n${seam(43)}\n`; open = true; }
+      continue; }
     if (/^## /.test(l)) { close(); const h = l.slice(3); n++;
       out += `<section class="band policy" id="${h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}">\n${seam(37 + n * 6)}\n<h2>${inline(h)}</h2>\n`; open = true; i++; continue; }
     if (/^\|/.test(l)) {
@@ -963,6 +967,22 @@ pages[VT_PRIVACY] = page({
   schema: [crumbs(['Home', '/'], [VT_SHORT, VT_URL], ['Visual Timer Privacy Policy', VT_PRIVACY])],
   body: `<article class="policy-page">\n${privacyBody(fs.readFileSync(path.join(ROOT, 'content', 'visual-timer-privacy.md'), 'utf8'))}</article>\n`,
 });
+
+// ---------------------------------------------------------------- MI Path and CEU Tracker privacy policies
+// Jesse's words (Dec 29 2026), kept exactly, in content/. Not linked from other pages (he asked for nothing else to change).
+for (const [url, file, name] of [
+  ['/mi-path/privacy/', 'mi-path-privacy.md', 'MI Path Privacy Policy'],
+  ['/ceu-tracker/privacy/', 'ceu-tracker-privacy.md', 'CEU & Supervision Tracker Privacy Policy'],
+]) {
+  const md = fs.readFileSync(path.join(ROOT, 'content', file), 'utf8');
+  pages[url] = page({
+    url,
+    title: `${name} | Fire & Seed`,
+    description: md.split(/\r?\n/).find(l => l.startsWith('Made by')),
+    schema: [crumbs(['Home', '/'], [name, url])],
+    body: `<article class="policy-page">\n${privacyBody(md)}</article>\n`,
+  });
+}
 
 const notFound = page({
   url: '/404.html',
