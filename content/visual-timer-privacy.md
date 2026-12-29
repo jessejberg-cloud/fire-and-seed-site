@@ -1,6 +1,6 @@
 # Visual Timer Privacy Policy
 
-Updated: December 26, 2026
+Updated: December 29, 2026
 
 ## At a glance
 
@@ -44,7 +44,7 @@ To turn the mic or notifications off: phone Settings, Apps, Visual Timer, Permis
 
 ## Crash reports
 
-The app sends us none. If you share usage and diagnostics with Google or Apple, they may send us crash reports without your name.
+The app sends us none by itself. If the app hits a snag, its Send button opens your own mail with the error text in it. We get it only if you send that mail. If you share usage and diagnostics with Google or Apple, they may send us crash reports without your name.
 
 ## Safe keeping
 

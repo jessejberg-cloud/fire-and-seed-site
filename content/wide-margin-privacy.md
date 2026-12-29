@@ -1,6 +1,6 @@
 # Wide Margin Privacy Policy
 
-Updated: December 6, 2026
+Updated: December 29, 2026
 
 Words with a ° are in Words, at the end.
 
@@ -22,7 +22,7 @@ Words with a ° are in Words, at the end.
 | What | When | Why | Leaves your phone |
 |---|---|---|---|
 | Calendar° | You turn it on | Show your events; add or change one when you choose | Not by Wide Margin. Your calendar account may sync° it, for example to Google |
-| Mic | You tap the mic | Turn speech into text; keep the recording | Recording: no. Speech: your phone's speech service° may send the sound to its maker, often Google |
+| Mic | You tap the mic | Turn speech into text; keep the recording | Recording: no. Speech: your phone's speech service° may send the sound to its maker (Google on most Android phones, Apple on iPhone) |
 | Camera | You take a photo | Keep it with a note, to-do or event | No |
 | Photos and files | You attach one | Keep it with a note, to-do or event | No |
 | Things you share in | You share to Wide Margin from another app | Keep it | No |
@@ -34,7 +34,7 @@ Words with a ° are in Words, at the end.
 | Update check | The app opens, or you tap Check for an update | Get fixes | Yes, to Expo° |
 | Feedback (test version only) | You tap Feedback | Write to us; the app version and phone model are filled in | Only if you press Send in your own email or text app |
 
-Calendar, mic, camera, notifications: turn off in phone Settings, Apps, Wide Margin, Permissions°.
+Calendar, mic, camera, notifications: turn off in phone Settings, Apps, Wide Margin, Permissions°. On iPhone: Settings, Wide Margin.
 Alarms°: phone Settings, Apps, Wide Margin, Alarms and reminders.
 Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordings.
 
@@ -44,7 +44,7 @@ Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordi
 |---|---|
 | Sent to | Expo°, our update service |
 | When | Each time the app opens, and when you tap Check for an update |
-| What is sent | A random install number°; the app version and update numbers; that the phone is Android; error text if the app failed to open; your IP address° |
+| What is sent | A random install number°; the app version and update numbers; that the phone is Android or iPhone; error text if the app failed to open; your IP address° |
 | Not sent | Anything you write, say, plan, record or attach |
 | What Expo does with it | Counts installs; sends updates. No ads. Not sold |
 | Kept by Expo | Error text: 3 days. Install number and IP address: in Expo's records |
@@ -59,13 +59,14 @@ Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordi
 | Secure | End-to-end encrypted° on Android 9 and later, when your phone has a screen lock |
 | Turn off | Phone Settings, Google, Backup (names vary by phone). Turning it off deletes the backup |
 | Move to a new phone | On Android 12 and newer, Android copies the app's data, photos, files and recordings included, to your new phone. On older phones, use Export all first: Android's move does not carry photos, files or recordings there |
+| iCloud backup° | If iCloud Backup is on, your iPhone copies the app's notes, to-dos, events and settings to your iCloud. Apple holds it; we cannot see it. Turn off: Settings, your name, iCloud, iCloud Backup. |
 | Back up now, Export all | Saves a file only when you choose, only where you choose. It leaves the phone only if that place is online |
 
 ## Payment
 
 | | |
 |---|---|
-| Who takes payment | Google Play, under Google's privacy policy |
+| Who takes payment | Google Play, under Google's privacy policy. On iPhone: Apple, under Apple's privacy policy. We never see card details. |
 | Card details | We never see them |
 | What Google Play gives us | Order records: order number, item, price, tax, and area (country, state, city, postcode) |
 | Why | Accounting, tax and refunds |
@@ -76,6 +77,7 @@ Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordi
 |---|---|
 | From the app | Error text if the app failed to open, sent with the update check |
 | From Google | If you share usage and diagnostics° with Google, Google may send us crash reports without your name |
+| From Apple | On iPhone: if you share analytics with app developers, Apple may send us crash reports without your name. TestFlight testers can send us feedback through Apple. |
 
 ## Safe keeping
 
@@ -123,7 +125,7 @@ Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordi
 | | |
 |---|---|
 | This page | The date at the top changes when this page changes |
-| Big changes | Also named in the update notes on Google Play |
+| Big changes | Also named in the update notes on Google Play and the App Store |
 
 ## Contact
 
@@ -146,6 +148,7 @@ Turn off keeping recordings in Wide Margin's Settings, Voice notes, Keep recordi
 | IP address | Your phone's internet address. Every website and app sees it when they connect |
 | HTTPS | A locked connection. Others on the network cannot read it |
 | Android backup | Phone feature that saves app data to your Google account |
+| iCloud backup | Apple's feature that saves app data to your iCloud |
 | End-to-end encrypted | Locked with your phone's PIN, pattern or password |
 | Private storage | A space on your phone only Wide Margin can open |
 | Consumer health data | Information about a person's health, as Washington and Nevada law define it |
