@@ -487,7 +487,7 @@ const WM_FAQ = [
   ['How do I get help?', `Email me at ${EMAIL}. Feedback is welcome, and I fix problems when I can. There is no tech support line.`],
   ['Where are the version notes?', 'Under "What is in version 1.0" on this page, and in the update notes on Google Play.'],
   ['Is it therapy?', 'No. Wide Margin is a planner. It is not therapy, treatment or medical advice.'],
-  ['Can I get a refund?', `In the first 48 hours, ask Google Play. After that, email me at ${EMAIL} within 14 days of buying and I will refund the full price.`],
+  ['Can I get a refund?', `In the first 48 hours, ask Google Play. After that, email me at ${EMAIL} within 7 days of buying and I will refund the full price.`],
 ];
 const WM_V1 = [
   ['Calendar.', 'A simple, low-stress calendar that shows your day on one screen. It syncs and works well with Google Calendar, and does the everyday things Google Calendar does. It adds transition time before and after events, and lets you set a custom bell for each event.'],
@@ -892,7 +892,7 @@ pages['/terms/'] = page({
     <li>Wide Margin costs $${WM_PRICE}, paid once on Google Play. The price is for version 1.</li>
     <li>I plan to keep improving the app. Updates come as time allows.</li>
     <li>Feedback is welcome. I fix problems when I can. There is no tech support.</li>
-    <li>Refunds: In the first 48 hours, ask Google Play. After that, email me within 14 days of buying and I will refund the full price.</li>
+    <li>Refunds: In the first 48 hours, ask Google Play. After that, email me within 7 days of buying and I will refund the full price.</li>
     <li>Wide Margin is a planner. It is not therapy, treatment or medical advice.</li>
     <li>What the app does with your data: <a href="/wide-margin/privacy/">Wide Margin privacy policy</a>.</li>
   </ul>
@@ -901,7 +901,7 @@ pages['/terms/'] = page({
   ${seam(63)}
   <h2>${VT_SHORT} app</h2>
   <ul class="plain">
-    <li>Refunds on Android: In the first 48 hours, ask Google Play. After that, email me within 14 days of buying and I will refund the full price.</li>
+    <li>Refunds on Android: In the first 48 hours, ask Google Play. After that, email me within 7 days of buying and I will refund the full price.</li>
     <li>Refunds on iPhone: Apple handles all refunds. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
     <li>What the app does with your data: <a href="${VT_PRIVACY}">${VT_SHORT} privacy policy</a>.</li>
   </ul>
