@@ -877,10 +877,9 @@ pages['/terms/'] = page({
 <section class="band" id="handmade">
   ${seam(59)}
   <h2>Handmade items</h2>
-  <p>[Draft for Jesse to review.]</p>
   <ul class="plain">
     <li>Each item is made by hand, to order.</li>
-    <li>Shipping is included in the price. Once payment is complete, items ship 3 days after they are made. [Where I ship. Jesse writes.]</li>
+    <li>Shipping is included in the price. Once payment is complete, items ship 3 days after they are made. I ship only within the United States.</li>
     <li>No returns for a change of mind.</li>
     <li>If there is a problem with your item, email me. I will fix it or send a new one.</li>
   </ul>
